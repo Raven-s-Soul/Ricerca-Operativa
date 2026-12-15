@@ -36,7 +36,7 @@
 >    - Cammino minimo (Dijkstra, Floyd-Warshall)
 >    - Minimo albero ricoprente (Prim, Kruskal)
 >    - Massimo flusso (Ford-Fulkerson, taglio minimo)
->    - [Es](./Es/)  
+>    - [Es](./Es/Algoritmi%20su%20grafi.md)  
 >
 >
 > 1. [Teoria della dualità](Esonero%20I/Teoria%20della%20dualità.md)
