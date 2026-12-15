@@ -1,6 +1,8 @@
 # Formulazione - temi d'esame (2022-2026)
 
->[!Note] Come è fatto questo file
+> [!NOTE]
+> Come è fatto questo file
+>
 >Raccolta dei temi d'esame di Ricerca Operativa I (Roma Tre) con i soli **esercizi di formulazione** risolti secondo il formato standard (Variabili → Funzione Obiettivo → Vincoli → Non negatività). Per gli altri esercizi di ogni esame (grafici, PL, dualità, teoria) è indicato l'argomento nell'indice, da svolgere separatamente.
 >L'esercizio di formulazione dell'**Esonero E del 28/11/2025** (cassette dell'orto) è già svolto in [Formulazione.md](./Formulazione.md).
 
@@ -32,7 +34,7 @@
 
 ## Esame A del 15/07/2022 — Centro odontoiatrico
 
->[!NOTE]
+> [!NOTE]
 >### Esame A del 15/07/2022, Esercizio 1
 
 Temi: un gruppo di medici fonda un centro odontoiatrico. Tipologie di cura: ablazione tartaro (AT, 30 min), otturazioni molari/premolari (OMP, 45 min), montaggio protesi (RP, 1 ora), estrazione elementi dentali (EED, 1,5 ore). Ogni medico è assegnato a **una sola cura alla volta**, rispetta i tempi e svolge personalmente ogni cura. Richiesta giornaliera: 100 AT, 40 OMP, 20 EED, 10 RP. Ogni medico lavora al massimo **5 ore al giorno** e può svolgere ogni tipo di cura. A parità di costo orario per medico, formulare come PL il minimo numero complessivo di medici richiesto giornalmente.
@@ -56,14 +58,16 @@ $$
 
 **Non negatività:** $x_k \ge 0$ (ed eventualmente $x_k \in \mathbb{Z}$: qui escono interi comunque, $x_{AT}=10,\ x_{OMP}=6,\ x_{RP}=2,\ x_{EED}=6$, totale 24 medici).
 
->[!tip] Trappola
+> [!TIP]
+> Trappola
+>
 > Il testo vieta di **poolizzare il tempo**: un medico addetto a AT non può usare i minuti residui per OMP. Per questo i vincoli sono di copertura **per tipologia**, non un unico vincolo di tempo complessivo.
 
 ***
 
 ## Esame A del 10/07/2024 — Consegna letti ASL
 
->[!NOTE]
+> [!NOTE]
 >### Esame A del 10/07/2024, Esercizio 1
 
 Temi: l'ASL deve consegnare 22 letti ortopedici all'ospedale A e 19 all'ospedale B, non ne ha propri. Tre fornitori: fornitore 1 consegna 3 letti/giorno ad A **oppure** 2 a B; fornitore 2: 4 ad A oppure 3 a B; fornitore 3: 3 ad A oppure 4 a B. L'ospedale A esige tutti i letti entro 3 giorni lavorativi. Formulare la PL per la consegna dei letti ai due ospedali nel modo più rapido possibile.
@@ -87,14 +91,16 @@ $$
 
 **Non negatività:** $x_{iA}, x_{iB} \ge 0$; $T \ge 0$ (in pratica $T \ge \max$ dei carichi).
 
->[!tip] Trappola
+> [!TIP]
+> Trappola
+>
 > "Oppure" NON richiede per forza binarie: la variabile di tempo per fornitore separa già i ruoli, e l'ottimo LP usa tipicamente un fornitore su un solo ospedale. Se il testo imponesse "un fornitore intero su un solo ospedale per tutta la campagna", servirebbe $y_i \in \{0,1\}$ con $x_{iA} \le 3y_i,\ x_{iB} \le T(1-y_i)$.
 
 ***
 
 ## Esame A dell'11/09/2023 — Integratori NaturaFarma
 
->[!NOTE]
+> [!NOTE]
 >### Esame A dell'11/09/2023, Esercizio 1
 
 Temi: l'azienda produce 4 integratori (A, B, C, D) con profitti per grammo venduto: A 0,50 €, B 0,75 €, C 0,66 €, D 0,85 €. Quattro processi: il 1produce 3 g di A con 1,5 g di vitamine V, 1,5 g di minerali M, 2 g di fibre F; il 2 produce 5 g di B con 1 g di V, 1,25 g di M, 1,5 g di F (altre sostanze illimitate); il 3 produce 2 g di C con 1 g di V, 1,8 g di F; il 4 produce 1 g di D con 0,7 g di V, 1,7 g di M. Disponibilità: 8 kg di V, 7 kg di M, 5 kg di F. Il controllo qualità analizza 1 g di integratore per 1 kg prodotto e si richiedono almeno 9 g analizzati. Modello PL per massimizzare il profitto.
@@ -118,14 +124,14 @@ $$
 
 **Non negatività:** $x_j \ge 0$.
 
->[!CAUTION]
+> [!CAUTION]
 >Due conversioni nascoste: **kg→g** nelle disponibilità, e il vincolo di analisi è una **$\ge$ sul prodotto totale** (9 g analizzati ⇒ almeno 9 kg di prodotto), non un costo.
 
 ***
 
 ## Esame B del 15/07/2022 — Investimento vinicolo
 
->[!NOTE]
+> [!NOTE]
 >### Esame B del 15/07/2022, Esercizio 1
 
 Temi: si possono investire 30000 € e coltivare 4 ettari con: uva rossa standard (costo 9500 €/ha; 45 hl al primo anno, 65 hl/giorno gli anni successivi; vende 0,75 €/L), uva rossa trattata (11000 €/ha; 20 hl poi 30 hl; 2,25 €/L), uva bianca (9000 €/ha; 60 hl poi 90 hl; 0,65 €/L). Strategia: il capitale si investe al primo anno; all'inizio del secondo si reinvestono i guadagni del primo; alla fine del secondo si smette di investire. Formulare la PL per massimizzare il guadagno alla fine del terzo anno.
@@ -150,14 +156,14 @@ $$
 
 **Non negatività:** tutte le variabili $\ge 0$.
 
->[!CAUTION]
+> [!CAUTION]
 >Il ricavo dell'anno 1 compare **due volte** (viene reinvestito e, se non speso, resta in cassa): per questo nel vincolo 2 è il budget e nell'obiettivo entra come incasso netto. E attenzione hl→litri (×100) nei prezzi.
 
 ***
 
 ## Esame B del 10/07/2024 — Turnazione autisti IsolAuto
 
->[!NOTE]
+> [!NOTE]
 >### Esame B del 10/07/2024, Esercizio 1
 
 Temi: la ditta di autonoleggio con conducente deve turnizzare gli autisti per tre resort (A, B, C). Corse: 1 porto→A (30 min), 2 porto→B (60 min), 3 porto→C (90 min), 4 aeroporto→C (75 min). Ogni veicolo ha un conducente fisso, ogni conducente copre un solo cliente per tutta la corsa; tutti possono fare tutto; turni da 3 ore. Domanda media giornaliera: 20 corse 1, 15 corse 2, 12 corse 3, 23 corse 4. Formulazione PL che minimizza il numero di turni.
@@ -181,14 +187,16 @@ $$
 
 **Non negatività:** $x_k \ge 0$ (in pratica interi: $4+5+6+12 = 27$ turni).
 
->[!tip] Trappola
+> [!TIP]
+> Trappola
+>
 > Versione più ricca (se il testo ammette **combinare** corse nello stesso turno, es. 30+60+90 = 180): si formulano **pattern di turno** $x_p$ (una variabile per combinazione fattibile di corse dentro 180 min) e i vincoli coprono la domanda per tipo di corsa. È la stessa logica delle turnazioni con pattern del corso.
 
 ***
 
 ## Esonero A del 30/06/2022 — Tostatrici caffè
 
->[!NOTE]
+> [!NOTE]
 >### Esonero A del 30/06/2022, Esercizio 1
 
 Temi: ogni giorno una tostatrice produce una quantità fissa di caffè con una tostatura: A: 240 kg chiara, o 190 media, o 120 scura; B: 600, o 450, o 300; C: 1000, o 750, o 600. Mercato: almeno 100 quintali chiari, 80 medi, 60 scuri. Costi orari: A 50 €, B 90 €, C 180 €. Modello PL per la produzione giornaliera (2 turni da 9 ore) di costo minimo.
@@ -212,14 +220,14 @@ $$
 
 **Non negatività:** $x_{m,r} \ge 0$.
 
->[!CAUTION]
+> [!CAUTION]
 >I quintali (1 q = 100 kg) e le "quantità al giorno" delle tostatrici vanno portati sulla **stessa scala** delle variabili-orarie: o si divide la capacità per 18, o (come sopra) si moltiplica il fabbisogno per 18.
 
 ***
 
 ## Esonero A dell'11/04/2025 — Distribuzione farmaci
 
->[!NOTE]
+> [!NOTE]
 >### Esonero A dell'11/04/2025, Esercizio 2
 
 Temi: un'azienda farmaceutica distribuisce settimanalmente un farmaco refrigerato a 4 reti di farmacie: fabbisogni R1 = 90, R2 = 100, R3 = 80, R4 = 120 unità. Stabilimenti: S1 = 110, S2 = 140, S3 = 160 unità/settimana. Costi unitari di distribuzione in tabella; "−" = rotta proibita: S1→R3 e S2→R2.
@@ -251,7 +259,7 @@ $$
 
 Modalità B: stabilimento → PLN → rete, costi stabilimento→PLN: $S1 = 15$, $S2 = 10$, $S3 = 12$ (ultima colonna tabella); ogni rete riceve **solo da una modalità** a settimana (tracciabilità).
 
->[!CAUTION]
+> [!CAUTION]
 > La tracciabilità "o A o B per rete" è una scelta binaria: **non è più una PL pura**. Formulazione MILP: $x^A_{ij}$ flusso diretto, $u_i$ flusso $S_i \to$ PLN, $w_j$ flusso PLN $\to R_j$, $z_j \in \{0,1\}$ con $z_j = 1$ se $R_j$ usa la modalità B:
 > $$w_j \le d_j z_j, \qquad \sum_i x^A_{ij} \le d_j (1 - z_j), \qquad \sum_j w_j = \sum_i u_i$$
 > costi: $\sum c^A_{ij}x^A_{ij} + \sum_i 15/10/12 \cdot u_i$ + costi corrieri locali per la PLN→rete se il testo li precisa.
@@ -260,7 +268,7 @@ Modalità B: stabilimento → PLN → rete, costi stabilimento→PLN: $S1 = 15$,
 
 ## Esonero B del 30/06/2022 — Arance siciliane
 
->[!NOTE]
+> [!NOTE]
 >### Esonero B del 30/06/2022, Esercizio 1
 
 Temi: una ditta vende arance da tre province siciliane con prezzi di vendita e disponibilità: Catania 0,41 €/kg (60 t), Enna 0,36 €/kg (40 t), Siracusa 0,31 €/kg (50 t). L'acquirente paga il trasporto verso le città di destinazione: Genova 0,13 €/kg via mare; Roma 0,12 via treno merci; Napoli 0,10 via treno; Milano = costo via mare fino a Genova + 0,03 €/kg via terra. Richieste delle associazioni: Roma 70 t, Milano 50 t, Napoli 35 t, Genova 20 t. Formulare la pianificazione degli approvvigionamenti a costo minimo.
@@ -291,12 +299,12 @@ $$
 
 **Non negatività:** $x_{ij} \ge 0$.
 
->[!CAUTION]
+> [!CAUTION]
 >Offerta totale (150 t) **<** domanda totale (175 t): il sistema a uguaglianze sarebbe **inammissibile**. O si usano $\ge$ sulla domanda (il testo non impone di soddisfarla tutta, i vincoli sono il disponibile), o si aggiunge una **origine fittizia** (mancanza) da 25 t con costo di penalizzazione per le quantità non servite. Milano non è un origine: è destinazione con costo mare+terra ($0{,}13 + 0{,}03$).
 
 ***
 
 ## Esonero E del 28/11/2025 — Orto stellato
 
->[!NOTE]
+> [!NOTE]
 >Vedere [Formulazione.md](./Formulazione.md): l'esercizio delle cassette di verdure (miscelazione/copertura) è già risolto lì per esteso.

@@ -1,6 +1,6 @@
 # Es di Formulazione
 
->[!NOTE]
+> [!NOTE]
 >### Esonero E del 28 Novembre
 
 ESERCIZIO D'ESAME: FORMULAZIONE L’azienda agricola L’orto stellato deve fornire ogni settimana alla Grande Distribuzione Organizzata (GDO) almeno 480 kg carote, 420 kg di zucchine e 260 kg di peperoni. Per ragioni commerciali, la GDO accetta dai suoi fornitori solo cassette da 10 kg che seguono specifici standard di composizione, stabiliti per contratto. Ogni riga della tabella di seguito specifica uno standard accettato:
@@ -53,7 +53,7 @@ $$
 
 
 ***
->[!NOTE]
+> [!NOTE]
 >### Esame_Febbraio26_B 
 
 ESERCIZIO D'ESAME: FORMULAZIONE (Problema di Miscelazione) Un'azienda deve produrre conglomerati bituminosi partendo da 4 componenti in magazzino.
@@ -132,7 +132,7 @@ Vincoli di Flessibilità (Minima):
 
 
 ***
->[!NOTE]
+> [!NOTE]
 >### EsoneroA1_Giugno
 
 ESERCIZIO D'ESAME: FORMULAZIONE (Problema di Allocazione/Produzione) Un'azienda di caffè possiede tre macchinari per la tostatura. 

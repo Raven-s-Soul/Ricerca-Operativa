@@ -32,3 +32,5 @@ Thumbs.db
 
 # --- Log ---
 *.log
+# --- Cartella Continue (non piu usata) ---
+.continue/

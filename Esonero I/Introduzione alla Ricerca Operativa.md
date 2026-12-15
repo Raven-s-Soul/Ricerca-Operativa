@@ -56,7 +56,7 @@ $$
 \end{matrix}
 $$
 
-> [!Note]
+> [!NOTE]
 >## Metodo Grafico - Ottimizzazione
 >
 >1. Cerco tutti i punti del piano ammissibili (Che soddisfano tutte le diseguazioni)
@@ -72,36 +72,36 @@ $$
 >    - Metto a sistema le 2 rette (Con uguaglianza)
 >    - Semplice sistema a 2 equazioni e 2 incognite (Risolvibile facilmente mettendolo in colonna)
 
->[!CAUTION]
+> [!CAUTION]
 >Se il poliedro è illimitato, bisogna fare attenzione se rispondere che il problema è inrisolubile poichè illimitato superiormente o inferiormente.
 >
 >Minimizzare è equivalente a Massimizzare con cambio di segno, e viceversa.
 >
 >>~~***Generalmente si va a destra per massimizzare e sinistra per minimizzare***~~
 
->[!tip]
+> [!TIP]
 >Utilizzo del gradiente(Derivata parziale nelle 2 componenti) nel metodo grafico:
 >- Dove trovare la soluzione ottima
 >- Quale parte del piano c'è la soluzione
 >
 >$$
-\begin{align*}
-f = 2x_1 + x_2 = 4 \\
-\nabla f =
-\begin{bmatrix}
-\frac{\delta f(x_1,x_2)}{\delta x_1}\\
-\frac{\delta f(x_1,x_2)}{\delta x_2}
-\end{bmatrix} \\
-\nabla f =
-\begin{bmatrix}
-2\\
-1
-\end{bmatrix}
-\end{align*}
+> \begin{align*}
+> f = 2x_1 + x_2 = 4 \\
+> \nabla f =
+> \begin{bmatrix}
+> \frac{\delta f(x_1,x_2)}{\delta x_1}\\
+> \frac{\delta f(x_1,x_2)}{\delta x_2}
+> \end{bmatrix} \\
+> \nabla f =
+> \begin{bmatrix}
+> 2\\
+> 1
+> \end{bmatrix}
+> \end{align*}
 >$$
 >
 
->[!Important]
+> [!IMPORTANT]
 >### Retta isocosto
 >E' una retta che si trova tramite il gradiente sulla funzione obbiettivo.
 >- Tutti i punti della retta hanno lo stesso costo
