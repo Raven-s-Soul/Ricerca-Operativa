@@ -43,7 +43,7 @@
 >
 > - **Percorso** = sequenza di vertici e lati adiacenti; **sentiero** = senza lati ripetuti; **cammino** = senza vertici ripetuti; **ciclo** = percorso con vertici iniziale e finale coincidenti. **Aciclico** = senza cicli.
 > - **Connesso**: ogni coppia di vertici collegata da un cammino. **Componente** = sottografo massimale connesso. **Ponte** = lato la cui rimozione disconnette; **cutvertex** = idem per un vertice.
-> - **Taglio** $(S, \bar S)$: partizione di $V$; i lati del taglio $[S, \bar S]$ hanno un'estremità in $S$ e una in $\bar S$. Un taglio **$s$–$t$** ha $s \in S$, $t \in \bar S$ (base di Ford-Fulkerson).
+> - **Taglio** $(S, \bar S)$: partizione di $V$; i lati del taglio $[S, \bar S]$ hanno un'estremità in $S$ e una in $\bar S$. Un taglio $s$–$t$ ha $s \in S$, $t \in \bar S$ (base di Ford-Fulkerson).
 
 > [!TIP]
 > Teorema di Eulero (ponti di Könisberg)
@@ -92,7 +92,7 @@ Problema **singola-origine, multipla-destinazione**: dato un **digrafo pesato**,
 > [!CAUTION]
 > Cammini minimi ≠ albero ricoprente minimo
 >
-> L'**albero dei cammini minimi** (Dijkstra) e l'**albero ricoprente minimo** (Prim) hanno in genere **pesi diversi**: il primo minimizza il costo *da $s$ a ogni nodo*, il secondo la *somma dei lati* per connettere tutti i nodi. Confrontare i due pesi è una domanda d'esame tipica.
+> L'**albero dei cammini minimi** (Dijkstra) e l'**albero ricoprente minimo** (Prim) hanno in genere **pesi diversi**: il primo minimizza il costo da $s$ a ogni nodo, il secondo la somma dei lati per connettere tutti i nodi. Confrontare i due pesi è una domanda d'esame tipica.
 
 > [!TIP]
 > Sensitività su un arco (cammino minimo)
@@ -130,7 +130,7 @@ Versione "a lati ordinati": non serve una radice, si costruisce per **lato minim
 > [!IMPORTANT]
 > Condizioni di ottimalità (giustificano l'algoritmo)
 >
-> - **Sui tagli**: un albero ricoprente $T_G^*$ è minimo **se e solo se** per ogni lato $(i,j) \in E(T_G^*)$, rimuovendolo e considerando il taglio $(S, \bar S)$ delle due componenti ottenute, vale $c_{ij} \le c_{pq}$ per ogni lato $(p,q)$ del taglio. (Se esistesse un lato del taglio più economico, la sostituzione darebbe un albero migliore → assurdo.)
+> - **Sui tagli**: un albero ricoprente $T_G^{\ast}$ è minimo **se e solo se** per ogni lato $(i,j) \in E(T_G^{\ast})$, rimuovendolo e considerando il taglio $(S, \bar S)$ delle due componenti ottenute, vale $c_{ij} \le c_{pq}$ per ogni lato $(p,q)$ del taglio. (Se esistesse un lato del taglio più economico, la sostituzione darebbe un albero migliore → assurdo.)
 > - **Sui cicli**: se un lato **scartato** crea un ciclo, è il **più pesante** di quel ciclo, quindi non può stare in un albero ottimo.
 
 > [!IMPORTANT]
@@ -156,7 +156,7 @@ Versione "a lati ordinati": non serve una radice, si costruisce per **lato minim
 > | 3 | (2,4)=14 | 2 ≠ 4 | **preso** | [1,2,2,2,2,6] |
 > | 4 | (1,3)=22 | 1 ≠ 2 | **preso** | [2,2,2,2,2,6] |
 > | 5 | (4,5)=31 | 2 = 2 | **scartato** → ciclo $2\text{–}4\text{–}5\text{–}3\text{–}2$, è il lato più pesante del ciclo | — |
-> | 6 | (2,6)=45 | 2 ≠ 6 | **preso** → $|T| = 5 = n-1$, STOP | [2,2,2,2,2,2] |
+> | 6 | (2,6)=45 | 2 ≠ 6 | **preso** → $\vert T\vert = 5 = n-1$, STOP | [2,2,2,2,2,2] |
 >
 > Albero ottimo: $\{(2,3), (3,5), (2,4), (1,3), (2,6)\}$, peso $2+6+14+22+45 = 89$. Il lato $(1,2)=52$ non viene nemmeno esaminato.
 
@@ -202,7 +202,7 @@ Rete di flusso con **sorgente** $s$ e **pozzo** $t$. Ogni arco ha una **capacit�
 
 ## Cammini minimi tutte le coppie — Floyd-Warshall
 
-Calcola i cammini minimi **fra tutte le coppie** di nodi aggiornando progressivamente due matrici: quella dei **percorsi orientati minimi** e quella dei **predecessori**. Ad ogni *passo $k$* si considera il nodo $k$ come intermedio.
+Calcola i cammini minimi **fra tutte le coppie** di nodi aggiornando progressivamente due matrici: quella dei **percorsi orientati minimi** e quella dei **predecessori**. Ad ogni passo $k$ si considera il nodo $k$ come intermedio.
 
 > [!CAUTION]
 > Cicli negativi

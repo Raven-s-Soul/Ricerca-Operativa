@@ -21,12 +21,14 @@ n & \text {limite inferiore} \\
 m & \text {limite superiore} \\
 \end{matrix}
 $$
+
 $$
 \begin{Bmatrix}
 A_1 \geq n \\
 A_2 \leq m \\
 \end{Bmatrix}
 $$
+
 $$
 \begin{matrix}
 n \leq m & \text {poliedro non vuoto} \\
@@ -138,7 +140,7 @@ z \leq b \\
 $$
 
 - Se $a \geq b$ problema inammissibile
-- se $a \leq b$ allora $z^{*} = a$, trovo tutti i valori di $x_i$
+- se $a \leq b$ allora $z^{\ast} = a$, trovo tutti i valori di $x_i$
 
 ***
 
@@ -171,9 +173,9 @@ $$
 
 ### Problema di PL e casi
 Forma standard geometrica $\min\{c^T x : x \in P\}$:
-- $\exists x^* \in P$ con $c^T x^* \le c^T x\ \forall x \in P$ → **soluzione ottima** $x^*$, valore $z^* = c^T x^*$.
+- $\exists x^{\ast} \in P$ con $c^T x^{\ast} \le c^T x\ \forall x \in P$ → **soluzione ottima** $x^{\ast}$, valore $z^{\ast} = c^T x^{\ast}$.
 - $P = \emptyset$ → problema **inammissibile**.
-- $\exists$ direzione $d$ con $c^T d < 0$ → **illimitato inferiormente** ($z^* = -\infty$): ha soluzioni ma nessuna ottima.
+- $\exists$ direzione $d$ con $c^T d < 0$ → **illimitato inferiormente** ($z^{\ast} = -\infty$): ha soluzioni ma nessuna ottima.
 
 > [!IMPORTANT]
 > Condizione geometrica di illimitatezza
@@ -256,7 +258,7 @@ Idea: se il problema non è illimitato, **una SBA è ottima**; si parte da una S
 > Se nella matrice $A$ **non** si "nasconde" una sottomatrice identità da cui partire, si introduce il **problema artificiale** con variabili artificiali $\varphi$:
 > $\min \sum_{i=1}^{m} \varphi_i, \qquad A x + I\varphi = b,\ x, \varphi \ge 0$
 > Proprietà: il PA **non è mai inammissibile** (ammette la base artificiale), **non è illimitato** ($\sum \varphi_i \ge 0$), e le sue soluzioni sono in **corrispondenza biunivoca** con quelle del problema originale.
-> - Se il PA ha ottimo di **costo nullo** ($\varphi^* = 0$) → il problema originale è **ammissibile**.
+> - Se il PA ha ottimo di **costo nullo** ($\varphi^{\ast} = 0$) → il problema originale è **ammissibile**.
 > - Se il PA ha ottimo di costo **$> 0$** → il problema originale è **inammissibile**.
 
 > [!TIP]

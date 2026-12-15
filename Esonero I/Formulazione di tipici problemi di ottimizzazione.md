@@ -23,6 +23,7 @@ Aggiungere gli errori in difetto e in eccesso esempio
 ...
 \end{cases}
 ```
+
 $$
 \begin{gather}
 \text {Dove} \quad E1 \quad \text {e} \quad E3 \quad \text {sono errori in difetto} \\

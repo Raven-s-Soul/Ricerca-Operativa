@@ -38,6 +38,7 @@ graph TD
 >
 
 ## Modello Matematico
+
 $$
 \begin{matrix}
 \text{Funzione Obiettivo} & \min c^Tx

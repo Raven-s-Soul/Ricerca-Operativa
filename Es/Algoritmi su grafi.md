@@ -18,7 +18,7 @@
 
 | Passo | Fissato (costo) | Aggiornamento costi provvisori | Costi/prog. dopo il passo |
 |---|---|---|---|
-| 0 | — | origine: $c_1 = 0$ | $1:0^*,\ 2:\infty,\ 3:\infty,\ 4:\infty,\ 5:\infty$ |
+| 0 | — | origine: $c_1 = 0$ | $1:0^{\ast},\ 2:\infty,\ 3:\infty,\ 4:\infty,\ 5:\infty$ |
 | 1 | **1 (0)** | $2: 0+4=4\ pred_1$; $3: 0+2=2\ pred_1$ | $2:4,\ 3:2,\ 4:\infty,\ 5:\infty$ |
 | 2 | **3 (2)** | $4: 2+1=3\ pred_3$; $5: 2+7=9\ pred_3$ | $2:4,\ 4:3,\ 5:9$ |
 | 3 | **4 (3)** | $5: \min(9, 3+3) = 6\ pred_4$ (migliora!) | $2:4,\ 5:6$ |

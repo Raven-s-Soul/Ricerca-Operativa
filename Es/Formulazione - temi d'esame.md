@@ -63,6 +63,7 @@ Temi: un gruppo di medici fonda un centro odontoiatrico. Tipologie di cura: abla
 $\min \; x_{AT} + x_{OMP} + x_{RP} + x_{EED}$
 
 **Vincoli** (le 5 ore = 300 minuti di capacità per medico, usati solo sulla cura $k$):
+
 $$
 \begin{cases}
 300\,x_{AT} \ge 30 \cdot 100\\
@@ -96,6 +97,7 @@ Temi: l'ASL deve consegnare 22 letti ortopedici all'ospedale A e 19 all'ospedale
 $\min \; T$
 
 **Vincoli:**
+
 $$
 \begin{cases}
 3x_{1A} + 4x_{2A} + 3x_{3A} \ge 22 \quad \text{(domanda A)}\\
@@ -129,6 +131,7 @@ Temi: l'azienda produce 4 integratori (A, B, C, D) con profitti per grammo vendu
 $\max \; 1{,}50\,x_1 + 3{,}75\,x_2 + 1{,}32\,x_3 + 0{,}85\,x_4$
 
 **Vincoli** (tutto in grammi: 8 kg = 8000 g, ecc.):
+
 $$
 \begin{cases}
 1{,}5x_1 + 1x_2 + 1x_3 + 0{,}7x_4 \le 8000 \quad \text{(V)}\\
@@ -162,6 +165,7 @@ Ricavi unitari per ettaro (1 hl = 100 L): anno 1: $r^{(1)} = (3375,\ 4500,\ 3900
 $\max \; 4875(x_R+y_R) + 6750(x_P+y_P) + 5850(x_B+y_B) + \big[3375x_R + 4500x_P + 3900x_B\big] - \big[9500x_R + 11000x_P + 9000x_B\big] - \big[9500y_R + 11000y_P + 9000y_B\big]$
 
 **Vincoli:**
+
 $$
 \begin{cases}
 9500x_R + 11000x_P + 9000x_B \le 30000 \quad \text{(capitale anno 1)}\\
@@ -192,6 +196,7 @@ Temi: la ditta di autonoleggio con conducente deve turnizzare gli autisti per tr
 $\min \; x_1 + x_2 + x_3 + x_4$
 
 **Vincoli** (copertura domanda):
+
 $$
 \begin{cases}
 6x_1 \ge 20\\
@@ -225,6 +230,7 @@ Temi: ogni giorno una tostatrice produce una quantità fissa di caffè con una t
 $\min \; 50(x_{A,ch}+x_{A,me}+x_{A,sc}) + 90(x_{B,ch}+x_{B,me}+x_{B,sc}) + 180(x_{C,ch}+x_{C,me}+x_{C,sc})$
 
 **Vincoli** (domanda in kg: 100 q = 10000 kg, 80 q = 8000, 60 q = 6000):
+
 $$
 \begin{cases}
 240x_{A,ch} + 600x_{B,ch} + 1000x_{C,ch} \ge 18 \cdot 10000\\
@@ -247,7 +253,10 @@ $$
 >### Esonero A dell'11/04/2025, Esercizio 2
 
 Temi: un'azienda farmaceutica distribuisce settimanalmente un farmaco refrigerato a 4 reti di farmacie: fabbisogni R1 = 90, R2 = 100, R3 = 80, R4 = 120 unità. Stabilimenti: S1 = 110, S2 = 140, S3 = 160 unità/settimana. Costi unitari di distribuzione in tabella; "−" = rotta proibita: S1→R3 e S2→R2.
-$\begin{array}{c|cccc} & R1 & R2 & R3 & R4 \\ \hline S1 & 50 & 15 & - & 12 \\ S2 & 33 & - & 12 & 9 \\ S3 & 34 & 20 & 42 & 30 \end{array}$
+
+$$
+\begin{array}{c|cccc} & R1 & R2 & R3 & R4 \\ \hline S1 & 50 & 15 & - & 12 \\ S2 & 33 & - & 12 & 9 \\ S3 & 34 & 20 & 42 & 30 \end{array}
+$$
 
 **Tipologia:** Problema del trasporto (sbilanciato con archi vietati).
 
@@ -257,6 +266,7 @@ $\begin{array}{c|cccc} & R1 & R2 & R3 & R4 \\ \hline S1 & 50 & 15 & - & 12 \\ S2
 $\min \; 50x_{11} + 15x_{12} + 12x_{14} + 33x_{21} + 12x_{23} + 9x_{24} + 34x_{31} + 20x_{32} + 42x_{33} + 30x_{34}$
 
 **Vincoli** (offerta totale 410 > domanda totale 390 → offerta $\le$, domanda $=$):
+
 $$
 \begin{cases}
 x_{11} + x_{12} + x_{14} \le 110\\
@@ -305,6 +315,7 @@ Costi unitari (prezzo origine + trasporto destinazione):
 $\min \sum_{i,j} c_{ij}\, x_{ij}$
 
 **Vincoli:**
+
 $$
 \begin{cases}
 \sum_j x_{Ct,j} \le 60,\ \sum_j x_{En,j} \le 40,\ \sum_j x_{Sr,j} \le 50 \quad \text{(offerte: totale 150)}\\
