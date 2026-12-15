@@ -37,8 +37,8 @@ Ricerca-Operativa/
 │   ├── Introduzione alla Ricerca Operativa.md
 │   ├── Formulazione di tipici problemi di ottimizzazione.md
 │   ├── Soluzione di problemi di Programmazione Lineare.md
-│   ├── Ottimizzazione su grafi.md     ← (ancora da completare)
-│   └── Teoria della dualità.md        ← (ancora da completare)
+│   ├── Ottimizzazione su grafi.md
+│   └── Teoria della dualità.md
 └── .continue/
     └── rules/
         └── CONTINUE.md                ← Questo file
@@ -104,9 +104,9 @@ I diagrammi sono avvolti in `<details><summary>` per renderli collassabili.
 |---|-----------|-------|------|
 | 1 | Introduzione alla RO (metodo delle 5 fasi, modello matematico, metodo grafico, notazione vettoriale/matrice) | ✅ Completo | Con diagramma Mermaid |
 | 2 | Formulazione di tipici problemi (Miscelazione, Allocazione, Scorte, Assegnazione, Pianificazione, Trasporto, Taglio ottimo) | ✅ Completo | Con esempi e trappole |
-| 3 | Soluzione di problemi di PL (Fourier-Motzkin, geometria della PL) | ⚠️ Parziale | Il simplesso non è ancora presente |
-| 4 | Ottimizzazione su grafi (flusso massimo, cammino minimo, albero ricoprente) | ❌ Da scrivere | File vuoto |
-| 5 | Teoria della dualità (duale, teorema fondamentale, complementarità, sensitività) | ❌ Da scrivere | File vuoto |
+| 3 | Soluzione di problemi di PL (Fourier-Motzkin, geometria della PL, SBA, simplesso a due fasi, degenerazione/anti-ciclo) | ✅ Completo | |
+| 4 | Ottimizzazione su grafi (elementi di teoria dei grafi, Dijkstra, Prim, Kruskal, Ford-Fulkerson + taglio minimo, Floyd-Warshall) | ✅ Completo | Con esempio Kruskal iter-per-iter |
+| 5 | Teoria della dualità (duale, teorema fondamentale, complementarità, prezzi ombra, sensitività) | ✅ Completo | |
 
 ---
 
@@ -165,8 +165,8 @@ Per coerenza con le fonti originali del corso:
 | Formulaire un problema dal testo | `Esonero I/Formulazione di tipici problemi...md` + `Es/Formulazione.md` |
 | Capire il metodo grafico 2D | `Esonero I/Introduzione...md` → sezione "Metodo Grafico" |
 | Risolvere una PL senza simplesso | `Esonero I/Soluzione...md` → Fourier-Motzkin |
-| Costruire il duale di un problema | `Esonero I/Teoria della dualità.md` (⚠️ ancora vuoto) |
-| Flusso massimo / cammino minimo | `Esonero I/Ottimizzazione su grafi.md` (⚠️ ancora vuoto) |
+| Costruire il duale di un problema | `Esonero I/Teoria della dualità.md` |
+| Flusso massimo / cammino minimo / albero ricoprente | `Esonero I/Ottimizzazione su grafi.md` |
 | Trappole tipiche d'esame | Callout `[!tip]` e `[!CAUTION]` sparsi nei file |
 
 ---

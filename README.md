@@ -31,10 +31,11 @@
 >    - [Es](./Es/)  
 >
 >1. [Ottimizzazione su grafi](Esonero%20I/Ottimizzazione%20su%20grafi.md)
->    - Massimo flusso
->    - Cammino minimo
->    - Minimo albero ricoprente
->    - [Es](./Es/)
+>    - Elementi di teoria dei grafi (definizioni, rappresentazioni)
+>    - Cammino minimo (Dijkstra, Floyd-Warshall)
+>    - Minimo albero ricoprente (Prim, Kruskal)
+>    - Massimo flusso (Ford-Fulkerson, taglio minimo)
+>    - [Es](./Es/)  
 >
 >
 > 1. [Teoria della dualità](Esonero%20I/Teoria%20della%20dualità.md)

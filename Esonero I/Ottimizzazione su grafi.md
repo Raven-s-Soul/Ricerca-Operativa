@@ -10,6 +10,56 @@
 
 ***
 
+## Elementi di teoria dei grafi (definizioni e notazioni)
+
+>[!Important] Grafo non orientato
+> $G = (V, E)$: $V$ = vertici (nodi), $E$ = lati (spigoli). Un lato $(i,j)$ è una **coppia non ordinata** di vertici; si dice **incidente** ai suoi vertici terminali.
+> - Due lati sono **adiacenti** se hanno un vertice in comune; due vertici sono **adiacenti** se un lato li collega.
+> - $n = |V|$, $m = |E|$. Un **multigrafo** ammette lati multipli o anelli.
+> - **Grafo pesato**: ad ogni lato è associato un peso $c_{ij}$ (costo, lunghezza, capacità...).
+
+>[!Note] Grafo orientato (digrafo)
+> $G = (N, A)$ con archi **orientati**: $(i,j) \ne (j,i)$. In $(i,j)$: $i$ = nodo **coda**, $j$ = nodo **testa**.
+> - **Grado esterno** $d^+(i)$ = archi uscenti; **grado interno** $d^-(i)$ = archi entranti; $d(i) = d^+(i) + d^-(i)$.
+> - **Rete** = digrafo con pesi su archi e/o nodi.
+> - **Cammino orientato**: cammino con tutti gli archi nella stessa direzione. Il grafo è **fortemente connesso** se per ogni coppia di nodi esiste un cammino orientato in entrambe le direzioni.
+> - In un taglio: $[S, \bar S]^+$ = archi uscenti da $S$, $[S, \bar S]^-$ = archi entranti in $S$.
+
+>[!Important] Grado, stella, somma dei gradi
+> **Stella** $\delta(i)$ = lati incidenti nel vertice $i$; grado $d(i) = |\delta(i)|$.
+> Vertice **pari/dispari** se il grado è pari/dispari; **foglia** se $d(i) = 1$.
+> $$\sum_{i \in V} d(i) = 2m \quad\Rightarrow\quad \text{i vertici dispari sono sempre in numero pari.}$$
+
+>[!Note] Percorsi, connettività, tagli
+> - **Percorso** = sequenza di vertici e lati adiacenti; **sentiero** = senza lati ripetuti; **cammino** = senza vertici ripetuti; **ciclo** = percorso con vertici iniziale e finale coincidenti. **Aciclico** = senza cicli.
+> - **Connesso**: ogni coppia di vertici collegata da un cammino. **Componente** = sottografo massimale connesso. **Ponte** = lato la cui rimozione disconnette; **cutvertex** = idem per un vertice.
+> - **Taglio** $(S, \bar S)$: partizione di $V$; i lati del taglio $[S, \bar S]$ hanno un'estremità in $S$ e una in $\bar S$. Un taglio **$s$–$t$** ha $s \in S$, $t \in \bar S$ (base di Ford-Fulkerson).
+
+>[!tip] Teorema di Eulero (ponti di Könisberg)
+> Un grafo connesso è **euleriano** (esiste un ciclo che percorre ogni lato esattamente una volta) **se e solo se tutti i vertici hanno grado pari**.
+
+>[!Note] Rappresentazioni di un grafo
+> | Struttura | Dimensione | Non nulli | Uso |
+> |---|---|---|---|
+> | Matrice di incidenza vertice-lato | $n \times m$ | $2m$ | teorica |
+> | Matrice di adiacenza | $n \times n$ | $m$ (simmetrica se non orientata) | grafi densi |
+> | Liste di adiacenza / forward star | $O(m)$ | — | grafi sparsi (struttura reale degli algoritmi) |
+> La **forward star** memorizza contiguamente le stelle in vettori statici; per digrafi esiste anche la **backward star** (stelle entranti).
+
+## Alberi e proprietà fondamentali
+
+Un **albero** è un grafo connesso e aciclico; una **foresta** è un'unione di alberi. Proprietà:
+- Esattamente $n - 1$ lati (meno → non connesso; più → c'è un ciclo).
+- Almeno **due foglie**.
+- **Unico percorso** fra ogni coppia di vertici.
+
+>[!Important] Cicli e tagli fondamentali (domanda d'esame tipica)
+> Dato un albero ricoprente $T_G$ di $G$:
+> - Aggiungendo un lato **non** in $T_G$ si genera **esattamente un ciclo fondamentale**; i lati fuori dall'albero sono $m - n + 1$ → altrettanti cicli fondamentali.
+> - Rimuovendo un lato di $T_G$ si ottengono due sottoalberi che definiscono un **taglio fondamentale** (di lati ne ha $n-1$); re-inserendo un lato del taglio si riottiene un albero ricoprente.
+
+***
+
 ## Cammino minimo — Dijkstra (versione efficiente)
 
 Problema **singola-origine, multipla-destinazione**: dato un **digrafo pesato**, trovare il cammino di costo minimo da un nodo origine $s$ a tutti gli altri.
@@ -44,6 +94,44 @@ Dato un grafo **non orientato** e pesato, trovare un **albero ricoprente** (conn
 > - **Più alberi ottimi**: esistono se ci sono **lati con lo stesso peso** (scelte a pari merito). Il peso è comunque identico.
 > - Togliere lati **non** nella soluzione ottima → **nessun cambiamento**.
 > - **Diminuire** il peso di un lato può ridurre il peso totale (nuovo albero ottimo con quel lato).
+
+***
+
+## Albero ricoprente minimo — Kruskal
+
+Versione "a lati ordinati": non serve una radice, si costruisce per **lato minimo globale** unendo componenti.
+
+>[!Important] Condizioni di ottimalità (giustificano l'algoritmo)
+> - **Sui tagli**: un albero ricoprente $T_G^*$ è minimo **se e solo se** per ogni lato $(i,j) \in E(T_G^*)$, rimuovendolo e considerando il taglio $(S, \bar S)$ delle due componenti ottenute, vale $c_{ij} \le c_{pq}$ per ogni lato $(p,q)$ del taglio. (Se esistesse un lato del taglio più economico, la sostituzione darebbe un albero migliore → assurdo.)
+> - **Sui cicli**: se un lato **scartato** crea un ciclo, è il **più pesante** di quel ciclo, quindi non può stare in un albero ottimo.
+
+>[!Important] Come funziona
+> 0. Parti con $T = \varnothing$ (nessun lato); ogni vertice è una componente a sé.
+> 1. Ordina **tutti i lati** in ordine **crescente di peso** (vettore `LATI`).
+> 2. Scorri la lista: se il lato unisce **due componenti diverse** → aggiungilo a $T$ e fondi le componenti (vettore `COMP[v]` = componente del vertice $v$); se le estremità sono **nella stessa componente** → scartalo (creerebbe un **ciclo**).
+> 3. Fermati quando $|T| = n - 1$.
+>
+> Complessità: ordinamento $O(m \log n)$ + fase di aggiornamento $\le n$ fusioni di `COMP` → $O(m \log n + n^2)$.
+
+>[!example] Esempio iter per iter (come va presentato all'esame)
+> Grafo: lati $(2,3)=2,\ (3,5)=6,\ (2,4)=14,\ (1,3)=22,\ (4,5)=31,\ (2,6)=45,\ (1,2)=52$.
+>
+> | # | Lato | COMP prima | Decisione | COMP dopo |
+> |---|---|---|---|---|
+> | 0 | — | [1,2,3,4,5,6] | — | — |
+> | 1 | (2,3)=2 | 2 ≠ 3 | **preso** | [1,2,2,4,5,6] |
+> | 2 | (3,5)=6 | 2 ≠ 5 | **preso** | [1,2,2,4,2,6] |
+> | 3 | (2,4)=14 | 2 ≠ 4 | **preso** | [1,2,2,2,2,6] |
+> | 4 | (1,3)=22 | 1 ≠ 2 | **preso** | [2,2,2,2,2,6] |
+> | 5 | (4,5)=31 | 2 = 2 | **scartato** → ciclo $2\text{–}4\text{–}5\text{–}3\text{–}2$, è il lato più pesante del ciclo | — |
+> | 6 | (2,6)=45 | 2 ≠ 6 | **preso** → $|T| = 5 = n-1$, STOP | [2,2,2,2,2,2] |
+>
+> Albero ottimo: $\{(2,3), (3,5), (2,4), (1,3), (2,6)\}$, peso $2+6+14+22+45 = 89$. Il lato $(1,2)=52$ non viene nemmeno esaminato.
+
+>[!tip] Kruskal vs Prim all'esame
+> - **Kruskal**: globale, non serve radice; mostra **lista lati ordinata + tabella COMP** ad ogni passo.
+> - **Prim(-Dijkstra)**: regione crescente da un nodo; mostra **tabella nodi (costo, flag, pred)**.
+> - Stesso peso finale; diversi lati scelti in caso di pari pesi.
 
 ***
 
@@ -89,7 +177,7 @@ Calcola i cammini minimi **fra tutte le coppie** di nodi aggiornando progressiva
 |---|---|---|---|
 | Cammino min da $s$ a tutti | orientato pesato | **Dijkstra** | albero dei cammini minimi + ordine nodi |
 | Cammino min tutte le coppie | orientato (pesi anche <0) | **Floyd-Warshall** | matrice distanze + predecessori |
-| Albero ricoprente min | non orientato pesato | **Prim-Dijkstra** | $n-1$ lati di peso minimo |
+| Albero ricoprente min | non orientato pesato | **Prim-Dijkstra** o **Kruskal** | $n-1$ lati di peso minimo |
 | Flusso massimo | rete con capacità | **Ford-Fulkerson** | flusso max + taglio minimo |
 
 >[!tip] Confronto Dijkstra vs Floyd

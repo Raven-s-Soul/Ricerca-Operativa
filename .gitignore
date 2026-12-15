@@ -4,6 +4,9 @@
 *.jpeg
 *.png
 *.gif
+*.mp4
+*.mkv
+*.webm
 
 # --- File temporanei del workflow OCR/estrazione ---
 _tmp_*
