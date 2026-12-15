@@ -55,7 +55,7 @@ Dopo il passo 3, dal nodo 1 **non si raggiunge nessun altro nodo** nel grafo res
 
 **Flusso massimo $F^\ast = 7$**.
 
-> [!Important] Certificato di ottimalità (taglio minimo)
+> [!IMPORTANT] Certificato di ottimalità (taglio minimo)
 > Taglio $(S, \bar S)$ con $S = \{1\}$: gli archi del taglio sono $(1,2)$ e $(1,3)$, capacità $3 + 4 = 7$.
 > $$F^\ast = 7 = u[S, \bar S] \quad\Rightarrow\quad \text{per il teorema flusso max = taglio min, } F^\ast \text{ è ottimo.}$$
 

@@ -143,7 +143,7 @@ Versione "a lati ordinati": non serve una radice, si costruisce per **lato minim
 >
 > Complessità: ordinamento $O(m \log n)$ + fase di aggiornamento $\le n$ fusioni di `COMP` → $O(m \log n + n^2)$.
 
-> [!EXAMPLE]
+> [!NOTE]
 > Esempio iter per iter (come va presentato all'esame)
 >
 > Grafo: lati $(2,3)=2,\ (3,5)=6,\ (2,4)=14,\ (1,3)=22,\ (4,5)=31,\ (2,6)=45,\ (1,2)=52$.
