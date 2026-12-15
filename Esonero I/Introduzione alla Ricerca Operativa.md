@@ -115,27 +115,27 @@ $$
 
 $$
 x =
-  \left\(\begin{matrix}
+  \left(\begin{matrix}
     x_1\\
     x_2\\
     \vdots\\
     x_n
   \end{matrix}
-  \right\)
+  \right)
 \text { è un vettore colonna a } n \text{ componenti}
 $$
 
 $$
-x^T = \left\( x_1 \quad x_2 \quad \dots \quad x_n \right\) \text { è un vettore riga}
+x^T = \left( x_1 \quad x_2 \quad \dots \quad x_n \right) \text { è un vettore riga}
 $$
 
 $$
 A =  
-    \left\(\begin{matrix}
+    \left(\begin{matrix}
     x_{1 1} & \dots & x_{1  n} \\
     \vdots & \ddots & \vdots \\
     x_{m  1} & \dots & x_{m  n} 
     \end{matrix}
-    \right\)
+    \right)
 \text { è una matrice} (m\times n)
 $$

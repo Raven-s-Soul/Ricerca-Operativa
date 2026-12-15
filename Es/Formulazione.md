@@ -147,10 +147,10 @@ I costi orari delle tre macchine sono: 50 euro per la tostatrice A, 90 euro per 
 Scrivere un modello di programmazione lineare per determinare la produzione giornaliera (2 turni da 9 ore ciascuno) di costo minimo
 
 >Trappola 1: La parola "oppure" (Il trucco delle variabili)
->- Se il testo avesse detto "la macchina produce 240 kg chiara E 190 kg media", le tue variabili sarebbero state semplicemente le ore totali di accensione della macchina (xA​,xB​,xC​).
+>- Se il testo avesse detto "la macchina produce 240 kg chiara E 190 kg media", le tue variabili sarebbero state semplicemente le ore totali di accensione della macchina (xA,xB,xC).
 >- Ma il testo dice "oppure". Questo significa che la macchina, in una certa ora, può fare solo una tipologia.
 >- Devi quindi "sdoppiare" le variabili per indicare quante ore una specifica macchina dedica a una specifica tostatura.
->- Definiamo xij​ = ore di lavoro della macchina j dedicate alla tostatura i. Avremo quindi ben 9 variabili!
+>- Definiamo xij = ore di lavoro della macchina j dedicate alla tostatura i. Avremo quindi ben 9 variabili!
 >
 >Trappola 2: Le unità di misura La produzione delle macchine è in kg, ma la richiesta del mercato è in quintali. Prima di scrivere i vincoli, devi convertire la domanda:
 >
@@ -175,7 +175,7 @@ $$
 $$
 \begin{gather}
 \text{Funzione Obiettivo} \\
-\text{Min } 50(x_CA​ + x_MA​+x_SA​)+90(x_CB​+x_MB​+x_SB​)+180(x_CC​+x_MC​+x_SC​)
+\text{Min } 50(x_CA + x_MA+x_SA)+90(x_CB+x_MB+x_SB)+180(x_CC+x_MC+x_SC)
 \end{gather}
 $$
 

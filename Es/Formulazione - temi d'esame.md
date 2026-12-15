@@ -98,10 +98,10 @@ $$\min \; T$$
 **Vincoli:**
 $$
 \begin{cases}
-3x_{1A} + 4x_{2A} + 3x_{3A} \ge 22 & \text{(domanda A)}\\
-2x_{1B} + 3x_{2B} + 4x_{3B} \ge 19 & \text{(domanda B)}\\
-x_{iA} + x_{iB} \le T & i = 1,2,3 \quad \text{(un fornitore finisce entro } T\text{)}\\
-x_{iA} \le 3 & i = 1,2,3 \quad \text{(A servito entro 3 giorni)}
+3x_{1A} + 4x_{2A} + 3x_{3A} \ge 22 \quad \text{(domanda A)}\\
+2x_{1B} + 3x_{2B} + 4x_{3B} \ge 19 \quad \text{(domanda B)}\\
+x_{iA} + x_{iB} \le T \quad \text{per } i=1,2,3 \text{ (un fornitore finisce entro } T\text{)}\\
+x_{iA} \le 3 \quad \text{per } i=1,2,3 \text{ (A servito entro 3 giorni)}
 \end{cases}
 $$
 
@@ -131,10 +131,10 @@ $$\max \; 1{,}50\,x_1 + 3{,}75\,x_2 + 1{,}32\,x_3 + 0{,}85\,x_4$$
 **Vincoli** (tutto in grammi: 8 kg = 8000 g, ecc.):
 $$
 \begin{cases}
-1{,}5x_1 + 1x_2 + 1x_3 + 0{,}7x_4 \le 8000 & \text{(V)}\\
-1{,}5x_1 + 1{,}25x_2 + 1{,}7x_4 \le 7000 & \text{(M)}\\
-2x_1 + 1{,}5x_2 + 1{,}8x_3 \le 5000 & \text{(F)}\\
-3x_1 + 5x_2 + 2x_3 + 1x_4 \ge 9000 & \text{(analisi: 1 g analizzato per 1 kg prodotto, } \ge 9 \text{ g)}
+1{,}5x_1 + 1x_2 + 1x_3 + 0{,}7x_4 \le 8000 \quad \text{(V)}\\
+1{,}5x_1 + 1{,}25x_2 + 1{,}7x_4 \le 7000 \quad \text{(M)}\\
+2x_1 + 1{,}5x_2 + 1{,}8x_3 \le 5000 \quad \text{(F)}\\
+3x_1 + 5x_2 + 2x_3 + 1x_4 \ge 9000 \quad \text{(analisi: } \text{1 g per 1 kg prodotto, } \ge 9 \text{ g)}
 \end{cases}
 $$
 
@@ -164,9 +164,9 @@ $$\max \; 4875(x_R+y_R) + 6750(x_P+y_P) + 5850(x_B+y_B) + \big[3375x_R + 4500x_P
 **Vincoli:**
 $$
 \begin{cases}
-9500x_R + 11000x_P + 9000x_B \le 30000 & \text{(capitale anno 1)}\\
-9500y_R + 11000y_P + 9000y_B \le 3375x_R + 4500x_P + 3900x_B & \text{(anno 2 finanziato dai ricavi anno 1)}\\
-x_R + x_P + x_B + y_R + y_P + y_B \le 4 & \text{(ettari disponibili)}
+9500x_R + 11000x_P + 9000x_B \le 30000 \quad \text{(capitale anno 1)}\\
+9500y_R + 11000y_P + 9000y_B \le 3375x_R + 4500x_P + 3900x_B \quad \text{(anno 2 finanziato dai ricavi anno 1)}\\
+x_R + x_P + x_B + y_R + y_P + y_B \le 4 \quad \text{(ettari disponibili)}
 \end{cases}
 $$
 
@@ -230,7 +230,7 @@ $$
 240x_{A,ch} + 600x_{B,ch} + 1000x_{C,ch} \ge 18 \cdot 10000\\
 190x_{A,me} + 450x_{B,me} + 750x_{C,me} \ge 18 \cdot 8000\\
 120x_{A,sc} + 300x_{B,sc} + 600x_{C,sc} \ge 18 \cdot 6000\\
-x_{m,ch} + x_{m,me} + x_{m,sc} \le 18 & m \in \{A,B,C\} \quad \text{(giornata macchina)}
+x_{m,ch} + x_{m,me} + x_{m,sc} \le 18 \quad \text{(giornata macchina, per } m\in\{A,B,C\}\text{)}
 \end{cases}
 $$
 
@@ -294,13 +294,12 @@ Temi: una ditta vende arance da tre province siciliane con prezzi di vendita e d
 **Variabili di decisione:** $x_{ij}$ = tonnellate dalla provincia $i \in\{Ct, En, Sr\}$ alla città $j \in \{Rm, Mi, Na, Ge\}$.
 
 Costi unitari (prezzo origine + trasporto destinazione):
-$$
-c_{ij} = \begin{cases}
-Ct: & Rm\ 0{,}53,\ Mi\ 0{,}57,\ Na\ 0{,}51,\ Ge\ 0{,}54\\
-En: & Rm\ 0{,}48,\ Mi\ 0{,}52,\ Na\ 0{,}46,\ Ge\ 0{,}49\\
-Sr: & Rm\ 0{,}43,\ Mi\ 0{,}47,\ Na\ 0{,}41,\ Ge\ 0{,}44
-\end{cases}
-$$
+
+| Origine | Rm | Mi | Na | Ge |
+|---|---|---|---|---|
+| **Ct** | 0,53 | 0,57 | 0,51 | 0,54 |
+| **En** | 0,48 | 0,52 | 0,46 | 0,49 |
+| **Sr** | 0,43 | 0,47 | 0,41 | 0,44 |
 
 **Funzione obiettivo:**
 $$\min \sum_{i,j} c_{ij}\, x_{ij}$$
@@ -308,8 +307,8 @@ $$\min \sum_{i,j} c_{ij}\, x_{ij}$$
 **Vincoli:**
 $$
 \begin{cases}
-\sum_j x_{Ct,j} \le 60,\quad \sum_j x_{En,j} \le 40,\quad \sum_j x_{Sr,j} \le 50 & \text{(offerte: totale 150)}\\
-\sum_i x_{i,Rm} \ge 70,\ \sum_i x_{i,Mi} \ge 50,\ \sum_i x_{i,Na} \ge 35,\ \sum_i x_{i,Ge} \ge 20 & \text{(domande: totale 175)}
+\sum_j x_{Ct,j} \le 60,\ \sum_j x_{En,j} \le 40,\ \sum_j x_{Sr,j} \le 50 \quad \text{(offerte: totale 150)}\\
+\sum_i x_{i,Rm} \ge 70,\ \sum_i x_{i,Mi} \ge 50,\ \sum_i x_{i,Na} \ge 35,\ \sum_i x_{i,Ge} \ge 20 \quad \text{(domande: totale 175)}
 \end{cases}
 $$
 

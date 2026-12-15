@@ -47,14 +47,13 @@ x_2 \leq b \\
 \end{align*}
 $$
 
+I vincoli rispetto alla variabile eliminata ($x_2$) sono di 3 tipi:
 
-$$
-\begin{matrix}
-\text {1 tipo} \( x_2 \geq \) & x_2 \geq x_1 + d \quad ... \\
-\text {2 tipo} \( x_2 \leq \) & x_2 \leq b \\
-\text {3 tipo} \( \text{non compare } x_2 \) & x_1 \geq c
-\end{matrix}
-$$
+| Tipo | Forma |
+|---|---|
+| 1° tipo ($x_2 \geq$) | $x_2 \geq x_1 + d$ |
+| 2° tipo ($x_2 \leq$) | $x_2 \leq b$ |
+| 3° tipo ($x_2$ non compare) | $x_1 \geq c$ |
 
 Esempio di come procedere
 
@@ -139,7 +138,7 @@ z \leq b \\
 $$
 
 - Se $a \geq b$ problema inammissibile
-- se $a \leq b$ allora $z\* = a$, trovo tutti i valori di $x_i$
+- se $a \leq b$ allora $z^{*} = a$, trovo tutti i valori di $x_i$
 
 ***
 
