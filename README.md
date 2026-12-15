@@ -22,6 +22,7 @@
 >    - Pianificazione di attività
 >    - Il Problema del Trasporto
 >    - [Es](./Es/Formulazione.md)
+>    - [Esami svolti](<./Es/Formulazione - temi d'esame.md>)
 >
 >1. [Soluzione di problemi di Programmazione Lineare](Esonero%20I/Soluzione%20di%20problemi%20di%20Programmazione%20Lineare.md)
 >    - Geometria della Programmazione lineare
