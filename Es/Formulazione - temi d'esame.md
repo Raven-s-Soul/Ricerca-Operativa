@@ -8,6 +8,22 @@
 
 ***
 
+## Mappa rapida: tipologia → trappola tipica
+
+| Tipologia | Esercizi qui | Trappola numero uno |
+|---|---|---|
+| Allocazione/coverage di risorse | odontoiatrici, tostatrici | capacità **per tipo**, non poolizzata; unità (q→kg, h↔giorno) |
+| Makespan su tempo | letti ASL | $T$ come variabile, $x_{iA}+x_{iB}\le T$; binarie solo se "un fornitore, un ospedale" |
+| Miscelazione (processi o componenti) | integratori, asfalto | pesi in grammi; indici medi → moltiplica per le tonnellate totali |
+| Pianificazione multi-periodo | vinicola | ricavi anno 1 = budget anno 2 **e** incasso in F.O.; hl→L ×100 |
+| Turnazioni | autisti | versione semplice (copertura per tipo) vs pattern di turno combinati |
+| Trasporto | farmaci, arance | bilancia offerte/domande ($\le$ o $=$); archi vietati = variabili assenti; offerta<domanda → origine fittizia |
+
+> [!TIP]
+> Tutti i temi d'esame hanno in genere **un** esercizio di formulazione (quelli qui) + uno di algoritmi (grafico) + uno di PL/dualità. I temi completi con tutti e tre gli esercizi sono nell'indice sotto: gli esercizi non di formulazione sono da svolgere singolarmente.
+
+***
+
 ## Indice temi d'esame
 
 | Tema | Esercizio 1 | Esercizio 2 | Esercizio 3/4 |

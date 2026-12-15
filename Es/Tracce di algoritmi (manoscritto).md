@@ -10,15 +10,7 @@
 
 ## Kruskal — esempio con vettore COMP (photo 20-33-04)
 
-Lo stesso grafo dell'esempio in [Ottimizzazione su grafi](../Esonero%20I/Ottimizzazione%20su%20grafi.md): lati $(1,2)=52$, $(2,6)=45$, $(2,3)=2$, $(2,4)=14$, $(1,3)=22$, $(3,5)=6$, $(4,5)=31$.
-
-- Intestazione: **GRAF** / **ALGORITMO DI KRUSKAL**.
-- Lista candidati: $(1,3), (3,5), (1,2), (2,4), (4,5), (2,6), \dots$
-- $CAMP = [1, 2, 3, 4, 5, 6]$ stato iniziale; dopo la 1ª iterazione $COMP = [1, 4, 2, 4, 5, 6]$.
-- Annotazione (rosso): il lato $(1,3)$ *"si aggiunge solo perché non crea un ciclo"*; il lato accettato è segnato in verde sul secondo disegno del grafo.
-
-> [!TIP]
-> Regola evidenziata a mano: si aggiunge un lato solo se unisce due componenti (non crea ciclo) — è la proprietà del taglio fondamentale.
+Stesso esempio già risolto iter-per-iter in [Ottimizzazione su grafi → sezione Kruskal](../Esonero%20I/Ottimizzazione%20su%20grafi.md) (stesso grafo: pesi 52/45/2/14/22/6/31, peso ottimo 89). L'appunto a mano non aggiunge nulla oltre alla conferma visiva della regola a penna rossa: *un lato si prende solo se unisce due componenti (non crea ciclo)* — già nei callout.
 
 ## Kruskal iterativo con lista di archi — "lezione 07" (photo 20-33-08)
 
