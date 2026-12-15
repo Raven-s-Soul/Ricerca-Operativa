@@ -43,7 +43,7 @@
 >
 > - **Percorso** = sequenza di vertici e lati adiacenti; **sentiero** = senza lati ripetuti; **cammino** = senza vertici ripetuti; **ciclo** = percorso con vertici iniziale e finale coincidenti. **Aciclico** = senza cicli.
 > - **Connesso**: ogni coppia di vertici collegata da un cammino. **Componente** = sottografo massimale connesso. **Ponte** = lato la cui rimozione disconnette; **cutvertex** = idem per un vertice.
-> - **Taglio** $(S, \bar S)$: partizione di $V$; i lati del taglio $[S, \bar S]$ hanno un'estremità in $S$ e una in $\bar S$. Un taglio $s$–$t$ ha $s \in S$, $t \in \bar S$ (base di Ford-Fulkerson).
+> - **Taglio** $(S, \bar S)$: partizione di $V$; i lati del taglio $[S, \bar S]$ hanno un'estremità in $S$ e una in $\bar S$. Un taglio tra $s$ e $t$ ha $s \in S$, $t \in \bar S$ (base di Ford-Fulkerson).
 
 > [!TIP]
 > Teorema di Eulero (ponti di Könisberg)

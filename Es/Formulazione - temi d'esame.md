@@ -252,11 +252,13 @@ $$
 > [!NOTE]
 >### Esonero A dell'11/04/2025, Esercizio 2
 
-Temi: un'azienda farmaceutica distribuisce settimanalmente un farmaco refrigerato a 4 reti di farmacie: fabbisogni R1 = 90, R2 = 100, R3 = 80, R4 = 120 unità. Stabilimenti: S1 = 110, S2 = 140, S3 = 160 unità/settimana. Costi unitari di distribuzione in tabella; "−" = rotta proibita: S1→R3 e S2→R2.
+Temi: un'azienda farmaceutica distribuisce settimanalmente un farmaco refrigerato a 4 reti di farmacie: fabbisogni R1 = 90, R2 = 100, R3 = 80, R4 = 120 unità. Stabilimenti: S1 = 110, S2 = 140, S3 = 160 unità/settimana. Costi unitari di distribuzione in tabella; "—" = rotta proibita: S1→R3 e S2→R2.
 
-$$
-\begin{array}{c|cccc} & R1 & R2 & R3 & R4 \\ \hline S1 & 50 & 15 & - & 12 \\ S2 & 33 & - & 12 & 9 \\ S3 & 34 & 20 & 42 & 30 \end{array}
-$$
+| | R1 | R2 | R3 | R4 |
+|---|---|---|---|---|
+| **S1** | 50 | 15 | — | 12 |
+| **S2** | 33 | — | 12 | 9 |
+| **S3** | 34 | 20 | 42 | 30 |
 
 **Tipologia:** Problema del trasporto (sbilanciato con archi vietati).
 
