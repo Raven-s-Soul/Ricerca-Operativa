@@ -166,7 +166,7 @@ $$
 > Teorema di Weyl–Minkowski
 >
 > Se $P$ contiene almeno un vertice allora: i vertici e le direzioni estreme sono in **numero finito**; ogni punto di $P$ si scrive come **combinazione convessa dei vertici + combinazione conica delle direzioni estreme**:
-> $$x = \sum_{i=1}^{k} \lambda_i x^i + \sum_{j=1}^{h} \mu_j d^j, \qquad \sum_i \lambda_i = 1,\ \lambda_i,\mu_j \ge 0$$
+> $x = \sum_{i=1}^{k} \lambda_i x^i + \sum_{j=1}^{h} \mu_j d^j, \qquad \sum_i \lambda_i = 1,\ \lambda_i,\mu_j \ge 0$
 > È il risultato che giustifica la ricerca dell'ottimo **fra i vertici**.
 
 ### Problema di PL e casi
@@ -203,7 +203,7 @@ Si passa dalla forma $\le$ alla **forma standard** aggiungendo le variabili di *
 > Forma canonica rispetto a una base $B$
 >
 > Partizionando $A = [A_B \mid A_N]$, $x = (x_B, x_N)$, si ricava $x_B = A_B^{-1}b - A_B^{-1}A_N x_N$ e la funzione obiettivo diventa
-> $$\min\; \bar z + \bar c^T x_N, \qquad \bar z = c_B^T A_B^{-1} b, \qquad \bar c = c_N - c_B^T A_B^{-1} A_N$$
+> $\min\; \bar z + \bar c^T x_N, \qquad \bar z = c_B^T A_B^{-1} b, \qquad \bar c = c_N - c_B^T A_B^{-1} A_N$
 > Il vettore $\bar c$ sono i **costi ridotti delle variabili fuori base**: sono i costi delle variabili non in base dopo aver "assorbito" l'effetto delle variabili in base.
 
 > [!IMPORTANT]
@@ -254,7 +254,7 @@ Idea: se il problema non è illimitato, **una SBA è ottima**; si parte da una S
 > Fase 1 e problema artificiale
 >
 > Se nella matrice $A$ **non** si "nasconde" una sottomatrice identità da cui partire, si introduce il **problema artificiale** con variabili artificiali $\varphi$:
-> $$\min \sum_{i=1}^{m} \varphi_i, \qquad A x + I\varphi = b,\ x, \varphi \ge 0$$
+> $\min \sum_{i=1}^{m} \varphi_i, \qquad A x + I\varphi = b,\ x, \varphi \ge 0$
 > Proprietà: il PA **non è mai inammissibile** (ammette la base artificiale), **non è illimitato** ($\sum \varphi_i \ge 0$), e le sue soluzioni sono in **corrispondenza biunivoca** con quelle del problema originale.
 > - Se il PA ha ottimo di **costo nullo** ($\varphi^* = 0$) → il problema originale è **ammissibile**.
 > - Se il PA ha ottimo di costo **$> 0$** → il problema originale è **inammissibile**.

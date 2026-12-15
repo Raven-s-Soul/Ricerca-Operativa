@@ -36,7 +36,7 @@
 >
 > **Stella** $\delta(i)$ = lati incidenti nel vertice $i$; grado $d(i) = |\delta(i)|$.
 > Vertice **pari/dispari** se il grado è pari/dispari; **foglia** se $d(i) = 1$.
-> $$\sum_{i \in V} d(i) = 2m \quad\Rightarrow\quad \text{i vertici dispari sono sempre in numero pari.}$$
+> $\sum_{i \in V} d(i) = 2m \quad\Rightarrow\quad \text{i vertici dispari sono sempre in numero pari.}$
 
 > [!NOTE]
 > Percorsi, connettività, tagli
@@ -111,7 +111,7 @@ Dato un grafo **non orientato** e pesato, trovare un **albero ricoprente** (conn
 > Come funziona Prim
 >
 > Partendo da un vertice scelto, ad ogni iterazione si aggiunge il **lato di peso minimo** che collega un nodo in $S$ a un nodo fuori da $S$; si fissa il flag del nuovo vertice e si registra il **pred** (il nodo da cui è arrivato il lato). Si aggiungono $n-1$ lati.
-> $$\text{costo dell'albero} = \sum \text{pesi dei lati scelti}$$
+> $\text{costo dell'albero} = \sum \text{pesi dei lati scelti}$
 
 > [!TIP]
 > Proprietà e sensitività

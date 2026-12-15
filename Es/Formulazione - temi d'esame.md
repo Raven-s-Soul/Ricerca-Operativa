@@ -60,7 +60,7 @@ Temi: un gruppo di medici fonda un centro odontoiatrico. Tipologie di cura: abla
 **Variabili di decisione:** per ogni tipologia di cura $k$, $x_k$ = numero di medici addetti a $k$ in giornata ($k \in \{AT, OMP, RP, EED\}$).
 
 **Funzione obiettivo:**
-$$\min \; x_{AT} + x_{OMP} + x_{RP} + x_{EED}$$
+$\min \; x_{AT} + x_{OMP} + x_{RP} + x_{EED}$
 
 **Vincoli** (le 5 ore = 300 minuti di capacità per medico, usati solo sulla cura $k$):
 $$
@@ -93,7 +93,7 @@ Temi: l'ASL deve consegnare 22 letti ortopedici all'ospedale A e 19 all'ospedale
 **Variabili di decisione:** per ogni fornitore $i \in \{1,2,3\}$: $x_{iA}$ = giorni in cui il fornitore $i$ consegna ad A; $x_{iB}$ = giorni in cui consegna a B; $T$ = durata complessiva della campagna di consegna (giorni).
 
 **Funzione obiettivo:**
-$$\min \; T$$
+$\min \; T$
 
 **Vincoli:**
 $$
@@ -126,7 +126,7 @@ Temi: l'azienda produce 4 integratori (A, B, C, D) con profitti per grammo vendu
 **Variabili di decisione:** $x_j$ = numero di esecuzioni (livello di attività) del processo $j$, $j = 1,\dots,4$.
 
 **Funzione obiettivo** (profitto per esecuzione = grammi prodotto × €/g):
-$$\max \; 1{,}50\,x_1 + 3{,}75\,x_2 + 1{,}32\,x_3 + 0{,}85\,x_4$$
+$\max \; 1{,}50\,x_1 + 3{,}75\,x_2 + 1{,}32\,x_3 + 0{,}85\,x_4$
 
 **Vincoli** (tutto in grammi: 8 kg = 8000 g, ecc.):
 $$
@@ -159,7 +159,7 @@ Temi: si possono investire 30000 € e coltivare 4 ettari con: uva rossa standar
 Ricavi unitari per ettaro (1 hl = 100 L): anno 1: $r^{(1)} = (3375,\ 4500,\ 3900)$; anni successivi: $r^{(2)} = (4875,\ 6750,\ 5850)$.
 
 **Funzione obiettivo** (cassa finale al 3° anno = ricavi anno 3 + cassa trasportata; la costante 30000 si può omettere):
-$$\max \; 4875(x_R+y_R) + 6750(x_P+y_P) + 5850(x_B+y_B) + \big[3375x_R + 4500x_P + 3900x_B\big] - \big[9500x_R + 11000x_P + 9000x_B\big] - \big[9500y_R + 11000y_P + 9000y_B\big]$$
+$\max \; 4875(x_R+y_R) + 6750(x_P+y_P) + 5850(x_B+y_B) + \big[3375x_R + 4500x_P + 3900x_B\big] - \big[9500x_R + 11000x_P + 9000x_B\big] - \big[9500y_R + 11000y_P + 9000y_B\big]$
 
 **Vincoli:**
 $$
@@ -189,7 +189,7 @@ Temi: la ditta di autonoleggio con conducente deve turnizzare gli autisti per tr
 **Variabili di decisione:** $x_k$ = numero di turni giornalieri dedicati alla corsa tipo $k$, $k = 1,\dots,4$. In un turno da 180 min un autista compie $\lfloor 180/dur_k \rfloor$ corse dello stesso tipo: 6, 3, 2, 2.
 
 **Funzione obiettivo:**
-$$\min \; x_1 + x_2 + x_3 + x_4$$
+$\min \; x_1 + x_2 + x_3 + x_4$
 
 **Vincoli** (copertura domanda):
 $$
@@ -222,7 +222,7 @@ Temi: ogni giorno una tostatrice produce una quantità fissa di caffè con una t
 **Variabili di decisione:** $x_{m,r}$ = ore di lavoro della tostatrice $m \in \{A,B,C\}$ in tostatura $r \in \{\text{ch}, \text{me}, \text{sc}\}$. La giornata è 18 h, quindi le produttività orarie sono le quantità di tabella divise 18.
 
 **Funzione obiettivo:**
-$$\min \; 50(x_{A,ch}+x_{A,me}+x_{A,sc}) + 90(x_{B,ch}+x_{B,me}+x_{B,sc}) + 180(x_{C,ch}+x_{C,me}+x_{C,sc})$$
+$\min \; 50(x_{A,ch}+x_{A,me}+x_{A,sc}) + 90(x_{B,ch}+x_{B,me}+x_{B,sc}) + 180(x_{C,ch}+x_{C,me}+x_{C,sc})$
 
 **Vincoli** (domanda in kg: 100 q = 10000 kg, 80 q = 8000, 60 q = 6000):
 $$
@@ -247,14 +247,14 @@ $$
 >### Esonero A dell'11/04/2025, Esercizio 2
 
 Temi: un'azienda farmaceutica distribuisce settimanalmente un farmaco refrigerato a 4 reti di farmacie: fabbisogni R1 = 90, R2 = 100, R3 = 80, R4 = 120 unità. Stabilimenti: S1 = 110, S2 = 140, S3 = 160 unità/settimana. Costi unitari di distribuzione in tabella; "−" = rotta proibita: S1→R3 e S2→R2.
-$$\begin{array}{c|cccc} & R1 & R2 & R3 & R4 \\ \hline S1 & 50 & 15 & - & 12 \\ S2 & 33 & - & 12 & 9 \\ S3 & 34 & 20 & 42 & 30 \end{array}$$
+$\begin{array}{c|cccc} & R1 & R2 & R3 & R4 \\ \hline S1 & 50 & 15 & - & 12 \\ S2 & 33 & - & 12 & 9 \\ S3 & 34 & 20 & 42 & 30 \end{array}$
 
 **Tipologia:** Problema del trasporto (sbilanciato con archi vietati).
 
 **Variabili di decisione:** $x_{ij}$ = unità spedite da stabilimento $S_i$ a rete $R_j$ (si omettono $x_{13}$ e $x_{22}$, inesistenti).
 
 **Funzione obiettivo:**
-$$\min \; 50x_{11} + 15x_{12} + 12x_{14} + 33x_{21} + 12x_{23} + 9x_{24} + 34x_{31} + 20x_{32} + 42x_{33} + 30x_{34}$$
+$\min \; 50x_{11} + 15x_{12} + 12x_{14} + 33x_{21} + 12x_{23} + 9x_{24} + 34x_{31} + 20x_{32} + 42x_{33} + 30x_{34}$
 
 **Vincoli** (offerta totale 410 > domanda totale 390 → offerta $\le$, domanda $=$):
 $$
@@ -277,7 +277,7 @@ Modalità B: stabilimento → PLN → rete, costi stabilimento→PLN: $S1 = 15$,
 
 > [!CAUTION]
 > La tracciabilità "o A o B per rete" è una scelta binaria: **non è più una PL pura**. Formulazione MILP: $x^A_{ij}$ flusso diretto, $u_i$ flusso $S_i \to$ PLN, $w_j$ flusso PLN $\to R_j$, $z_j \in \{0,1\}$ con $z_j = 1$ se $R_j$ usa la modalità B:
-> $$w_j \le d_j z_j, \qquad \sum_i x^A_{ij} \le d_j (1 - z_j), \qquad \sum_j w_j = \sum_i u_i$$
+> $w_j \le d_j z_j, \qquad \sum_i x^A_{ij} \le d_j (1 - z_j), \qquad \sum_j w_j = \sum_i u_i$
 > costi: $\sum c^A_{ij}x^A_{ij} + \sum_i 15/10/12 \cdot u_i$ + costi corrieri locali per la PLN→rete se il testo li precisa.
 
 ***
@@ -302,7 +302,7 @@ Costi unitari (prezzo origine + trasporto destinazione):
 | **Sr** | 0,43 | 0,47 | 0,41 | 0,44 |
 
 **Funzione obiettivo:**
-$$\min \sum_{i,j} c_{ij}\, x_{ij}$$
+$\min \sum_{i,j} c_{ij}\, x_{ij}$
 
 **Vincoli:**
 $$

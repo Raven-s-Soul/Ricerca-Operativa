@@ -3,12 +3,9 @@
 > [!IMPORTANT]
 > Duale simmetrico
 >
->Data la coppia nella forma "min con $\ge$":
->$$
->(P)\quad \min c^{\top} x \;:\; Ax \ge b,\ x \ge 0
->\qquad\Longleftrightarrow\qquad
->(D)\quad \max b^{\top} y \;:\; A^{\top} y \le c,\ y \ge 0
->$$
+> Data la coppia nella forma "min con $\ge$":
+> $(P)\quad \min c^{\top} x \;:\; Ax \ge b,\ x \ge 0 \qquad\Longleftrightarrow\qquad (D)\quad \max b^{\top} y \;:\; A^{\top} y \le c,\ y \ge 0$
+>
 > Il primale minimizza e ha vincoli $\ge$; il duale massimizza e ha vincoli $\le$. Si possono usare anche le forme "min con $\le$" e "max con $\le$": la costruzione segue la regola sotto.
 
 ## Costruzione del duale (regola)
@@ -37,14 +34,14 @@ Ogni **vincolo** del primale genera una **variabile** del duale, ogni **variabil
 > Duale debole (disuguaglianza)
 >
 > Se $x$ è ammissibile per $P$ e $y$ è ammissibile per $D$, allora
-> $$c^{\top} x \;\ge\; b^{\top} y.$$
+> $c^{\top} x \;\ge\; b^{\top} y.$
 > Quindi **ogni valore del primale (min) è maggiorante di ogni valore del duale (max)**. In particolare il primale non può essere illimitato *inferiormente* se il duale è ammissibile, e viceversa.
 
 > [!IMPORTANT]
 > Duale forte
 >
 > Se il primale ammette una soluzione ottima di valore finito $z^{\ast}$, allora anche il duale ne ammette una, e i valori coincidono:
-> $$z^{\ast} = w^{\ast} \quad\Longleftrightarrow\quad c^{\top} x^{\ast} = b^{\top} y^{\ast}.$$
+> $z^{\ast} = w^{\ast} \quad\Longleftrightarrow\quad c^{\top} x^{\ast} = b^{\top} y^{\ast}.$
 > Serve a *certificare* l'ottimalità: se trovo $x^{\ast}$ e $y^{\ast}$ ammissibili con **stesso costo**, sono entrambi ottimi.
 
 ***
@@ -55,7 +52,7 @@ Ogni **vincolo** del primale genera una **variabile** del duale, ogni **variabil
 > Teorema
 >
 > Date $x^{\ast}$ ammissibile per $P$ e $y^{\ast}$ ammissibile per $D$, la coppia è **ottima** se e solo se per ogni indice vale la complementarità:
-> $$\big(c_j - y^{\ast\top} A_j\big)\, x_j^{\ast} = 0 \quad \forall j, \qquad y_i^{\ast}\,\big(A_i x^{\ast} - b_i\big) = 0 \quad \forall i.$$
+> $\big(c_j - y^{\ast\top} A_j\big)\, x_j^{\ast} = 0 \quad \forall j, \qquad y_i^{\ast}\,\big(A_i x^{\ast} - b_i\big) = 0 \quad \forall i.$
 > Cioè: **lo scarto di un vincolo è complementare alla variabile duale associata**, e viceversa.
 
 > [!NOTE]
@@ -99,7 +96,7 @@ Domanda tipica: *la soluzione ottima di base cambia se modifico un dato?*
 > Perturbazione del **costo** $c_j$ (variabile fuori base)
 >
 > Modifico $c_j$ di un incremento $\delta$. La base ottima **resta ottima** se il **costo ridotto** della variabile resta $\ge 0$, cioè se
-> $$\bar c_j + \delta \ge 0 \quad\Longleftrightarrow\quad \delta \ge -\,\bar c_j.$$
+> $\bar c_j + \delta \ge 0 \quad\Longleftrightarrow\quad \delta \ge -\,\bar c_j.$
 > Se la perturbazione supera questa soglia, la variabile conviene entrare in base → nuova soluzione.
 > *Esempio tipico*: conviene comprare una risorsa "scontata" del $50\%$? Si confronta lo sconto con il **costo ridotto** della variabile associata: se anche scontata il costo ridotto resta $\ge 0$, **non conviene** e la base non cambia.
 
@@ -107,7 +104,7 @@ Domanda tipica: *la soluzione ottima di base cambia se modifico un dato?*
 > Perturbazione del **termine noto** $b_i$
 >
 > Cambiando $b$, la matrice di base non cambia: basta ricalcolare $\bar b = A_B^{-1} b$. La base **resta ottima** se è ancora **ammissibile**, cioè se
-> $$\bar b \ge 0.$$ 
+> $\bar b \ge 0.$ 
 > Se una componente diventa $<0$ l'ammissibilità (e quindi l'ottimalità) si perde → serve il **duale**/*dual simplex* per riottenere fattibilità.
 
 > [!TIP]

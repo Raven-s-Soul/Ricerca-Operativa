@@ -80,26 +80,25 @@ $$
 >>~~***Generalmente si va a destra per massimizzare e sinistra per minimizzare***~~
 
 > [!TIP]
->Utilizzo del gradiente(Derivata parziale nelle 2 componenti) nel metodo grafico:
->- Dove trovare la soluzione ottima
->- Quale parte del piano c'è la soluzione
->
->$$
-> \begin{align*}
-> f = 2x_1 + x_2 = 4 \\
-> \nabla f =
-> \begin{bmatrix}
-> \frac{\delta f(x_1,x_2)}{\delta x_1}\\
-> \frac{\delta f(x_1,x_2)}{\delta x_2}
-> \end{bmatrix} \\
-> \nabla f =
-> \begin{bmatrix}
-> 2\\
-> 1
-> \end{bmatrix}
-> \end{align*}
->$$
->
+> Utilizzo del gradiente (derivata parziale nelle 2 componenti) nel metodo grafico:
+> - Dove trovare la soluzione ottima
+> - Quale parte del piano c'è la soluzione
+
+$$
+\begin{align*}
+f = 2x_1 + x_2 = 4 \\
+\nabla f =
+\begin{bmatrix}
+\frac{\delta f(x_1,x_2)}{\delta x_1}\\
+\frac{\delta f(x_1,x_2)}{\delta x_2}
+\end{bmatrix} \\
+\nabla f =
+\begin{bmatrix}
+2\\
+1
+\end{bmatrix}
+\end{align*}
+$$
 
 > [!IMPORTANT]
 >### Retta isocosto

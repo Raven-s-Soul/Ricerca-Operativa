@@ -83,9 +83,9 @@ Formulare un modello di Programmazione Lineare minimizzando il costo totale di p
 Vincoli di Non Negatività:
 - $$x_{ij} \ge 0 \quad \forall i \in \\{C,B,F,L\\}, \forall j \in \\{P,T,A\\}$$
 
-$$\min Z = 28 \sum_{j} x_{Cj} + 35 \sum_{j} x_{Bj} + 18 \sum_{j} x_{Fj} + 90 \sum_{j} x_{Lj}$$
+$\min Z = 28 \sum_{j} x_{Cj} + 35 \sum_{j} x_{Bj} + 18 \sum_{j} x_{Fj} + 90 \sum_{j} x_{Lj}$
 
-$$\min Z = 28(x_{CP} + x_{CT} + x_{CA}) + 35(x_{BP} + x_{BT} + x_{BA}) + 18(x_{FP} + x_{FT} + x_{FA}) + 90(x_{LP} + x_{LT} + x_{LA})$$
+$\min Z = 28(x_{CP} + x_{CT} + x_{CA}) + 35(x_{BP} + x_{BT} + x_{BA}) + 18(x_{FP} + x_{FT} + x_{FA}) + 90(x_{LP} + x_{LT} + x_{LA})$
 
 $$
 \begin{gather}
