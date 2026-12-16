@@ -66,7 +66,77 @@ Dopo il passo 3, dal nodo 1 **non si raggiunge nessun altro nodo** nel grafo res
 
 ***
 
-## Esercizio 3 — Taglio minimo (Esame B del 23/02/2026, Esercizio 4)
+## Esercizio 3 — Floyd-Warshall con diagonale — Esonero A del 30/06/2022, Esercizio 2
+
+Digrafo su 5 nodi $A, \dots, E$. Lo stato **dopo l'iterazione 1** (pivot $A$) è dato — matrice costi $D$ e predecessori $P$:
+
+| iter 1 | A | B | C | D | E | ‖ | P (A B C D E) |
+|---|---|---|---|---|---|---|---|
+| **A** | 0 | 3 | inf | inf | inf | ‖ | A A C D E |
+| **B** | −2 | 0 | −1 | 2 | −6 | ‖ | B B B B B |
+| **C** | 1 | 2 | 0 | −1 | inf | ‖ | C C C C E |
+| **D** | 1 | 4 | 2 | 0 | −1 | ‖ | D A D D D |
+| **E** | inf | 6 | inf | 4 | 0 | ‖ | A E C E E |
+
+**Regole (da scrivere se richieste):** $D^{(k)}[i][j] = \min\{D^{(k-1)}[i][j],\; D^{(k-1)}[i][k] + D^{(k-1)}[k][j]\}$; quando il min è **strettamente** migliore si aggiorna anche $P[i][j] \leftarrow P[k][j]$ (il predecessore di $j$ sul cammino via $k$). A ogni iterazione si controlla la **diagonale**: $D[i][i] < 0$ ⇒ ciclo negativo, ci si ferma.
+
+**Iterazione 2 (pivot B)** — miglioramenti stricti (riga via $B$, $B$ arriva con costi $-2,0,-1,2,-6$):
+
+| arco | da | via | a |
+|---|---|---|---|
+| (A,C) | inf | $3 + (-1)$ | **2** |
+| (A,D) | inf | $3 + 2$ | **5** |
+| (A,E) | inf | $3 + (-6)$ | **−3** |
+| (C,A) | 1 | $2 + (-2)$ | **0** |
+| (C,E) | inf | $2 + (-6)$ | **−4** |
+| (D,E) | −1 | $4 + (-6)$ | **−2** |
+| (E,A) | inf | $6 + (-2)$ | **4** |
+| (E,C) | inf | $6 + (-1)$ | **5** |
+
+| iter 2 | A | B | C | D | E | ‖ | P (A B C D E) |
+|---|---|---|---|---|---|---|---|
+| **A** | 0 | 3 | 2 | 5 | −3 | ‖ | A A B B B |
+| **B** | −2 | 0 | −1 | 2 | −6 | ‖ | B B B B B |
+| **C** | 0 | 2 | 0 | −1 | −4 | ‖ | B C C C B |
+| **D** | 1 | 4 | 2 | 0 | −2 | ‖ | D A D D B |
+| **E** | 4 | 6 | 5 | 4 | 0 | ‖ | B E B E E |
+
+Diagonale tutta zero → si continua.
+
+**Iterazione 3 (pivot C)** — solo due miglioramenti: $(A,D): 5 \to 2 + (-1) = 1$ (con $P[A][D] = P[C][D] = C$) e $(B,D): 2 \to -1 + (-1) = -2$ (con $P[B][D] = C$).
+
+**Iterazioni 4 (pivot D) e 5 (pivot E):** nessun miglioramento **stretto** (diversi pari, es. $(A,D) = (A,E)+(E,D) = -3+4 = 1$: i pari NON si aggiornano) → matrici ferme alla iter 3, che è quindi la matrice ottima:
+
+| finale | A | B | C | D | E |
+|---|---|---|---|---|---|
+| **A** | 0 | 3 | 2 | 1 | −3 |
+| **B** | −2 | 0 | −1 | −2 | −6 |
+| **C** | 0 | 2 | 0 | −1 | −4 |
+| **D** | 1 | 4 | 2 | 0 | −2 |
+| **E** | 4 | 6 | 5 | 4 | 0 |
+
+**2.3 Cammini (risalendo $P$: predecessore di $j$, poi ricorsione):**
+
+- $A \to D$ costo **1**: $A \to B \to C \to D$ ($3 - 1 - 1$)
+- $C \to E$ costo **−4**: $C \to B \to E$ ($2 - 6$)
+- $D \to E$ costo **−2**: $D \to A \to B \to E$ ($1 + 3 - 6$) — **conviene rispetto all'arco diretto** $D \to E$ di costo $-1$!
+
+**2.2 Se $(A,C) = -4$ (con $P[A][C]=A$):** l'algoritmo **si ferma all'iterazione 3 (pivot C)** perché la diagonale diventa negativa: $D[A][A] = (A,C) + (C,A)_{\text{via }B} = -4 + 0 = -4 < 0$. Ciclo negativo individuato:
+
+$$
+A \to C \to B \to A, \qquad \text{costo } -4 + 2 - 2 = -4
+$$
+
+Nessuna matrice ottima esiste (i cammini possono essere arbitrariamente economici ripetendo il ciclo): le domande sui cammini minimi non hanno senso per questa istanza.
+
+> [!CAUTION]
+> - Il test ciclo negativo è la **diagonale**, e va fatto a ogni iterazione: nel tema il ciclo si forma proprio con l'arco negativo $(A,C)$ introdotto al punto 2.2.
+> - Ricostruzione del ciclo da $P$: se $D[i][i] < 0$ dopo il pivot $k$, il ciclo è (cammino $i \to k$) $\cup$ (cammino $k \to i$); traccia i predecessori, non tirare a indovinare.
+> - $(C,A)$ passa $1 \to 0$ all'iter 2: attenzione, non è un errore — il cammino $C \to B \to A$ costa $2 - 2 = 0$.
+
+***
+
+## Esercizio 4 — Taglio minimo (Esame B del 23/02/2026, Esercizio 4)
 
 > [!NOTE]
 > ### Rete capacitata, taglio $[S, \bar S]$ con $7 \in S$ e $3 \in \bar S$

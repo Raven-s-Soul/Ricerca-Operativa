@@ -3,7 +3,7 @@
 > [!NOTE]
 > Scopo di questo file
 >
-> I due tipi di esercizio d'esame non ancora coperti negli `Es/` (formulazione e algoritmi su grafi hanno già i loro file): **risolvere un PL in piccolo** (Fourier-Motzkin e metodo grafico) e **costruire il duale verificando l'ottimalità**; dal tema 23/02/2026 anche il **simplesso a due fasi** per esteso. Tutti i valori numerici di questi esempi sono stati verificati con calcolo esatto in frazioni. Richiamo teorico: [Soluzione di problemi di PL](../Esonero%20I/Soluzione%20di%20problemi%20di%20Programmazione%20Lineare.md) e [Teoria della dualità](../Esonero%20I/Teoria%20della%20dualit%C3%A0.md).
+> I tipi di esercizio d'esame non ancora coperti negli `Es/` (formulazione e algoritmi su grafi hanno già i loro file): **risolvere un PL in piccolo** (Fourier-Motzkin e metodo grafico), **costruire il duale verificando l'ottimalità**, il **simplesso a due fasi** per esteso (tema 23/02/2026), il riconoscimento dell'**illimitazione** con direzione di crescita, la **verifica di candidati ottima** (certificato duale) e la **sensibilità di b** col simplesso rivisto. Tutti i valori numerici di questi esempi sono stati verificati con calcolo esatto in frazioni. Richiamo teorico: [Soluzione di problemi di PL](../Esonero%20I/Soluzione%20di%20problemi%20di%20Programmazione%20Lineare.md) e [Teoria della dualità](../Esonero%20I/Teoria%20della%20dualit%C3%A0.md).
 
 ## 1. Fourier-Motzkin — proiettare via una variabile
 
@@ -293,4 +293,68 @@ $z(x^b) = -4 = w(y^{\ast})$ → **per dualità forte $x^b$ è ottima** (ed è SB
 > [!TIP]
 > - Schema d'esame per i "verifica se è ottimo": ammissibilità → duale con la complementarità del punto → uguaglianza dei costi. Per i "non ottima" basta **un** duale ammissibile di valore migliore (dualità debole come coltello: economico e infallibile).
 > - $x^a$ è il diversivo del tema: sembra costruito a tavolino ma viola l'uguaglianza — controlla **tutte** le righe, non la prima che sembra andare bene.
+
+***
+
+## 7. Simplesso rivisto + sensibilità di b (e illimitazione) — Esame B del 15/07/2022, Esercizio 3
+
+$$
+(P) \quad \min \; 4x_1 - 3x_2 + x_3 \quad \text{con} \quad
+\begin{cases}
+3x_1 + x_2 + x_3 = 3\\
+2x_1 - 3x_2 - x_3 \le 6\\
+2x_1 + x_2 \ge -10\\
+x_2 \ge 0,\; x_3 \le 0 \quad (x_1 \text{ libera})
+\end{cases}
+$$
+
+**(a) Forma standard** (tutte variabili $\ge 0$, RHS $\ge 0$): $x_1 = g - h$, $x_3 = -w$:
+
+$$
+\begin{cases}
+3g - 3h + x_2 - w + \phi = 3\\
+2g - 2h - 3x_2 + w + s_2 = 6\\
+-2g + 2h - x_2 + s_3 = 10 \quad \text{(terza moltiplicata per } -1\text{)}
+\end{cases}
+\qquad \min \; 4g - 4h - 3x_2 - w
+$$
+
+Nota lo stile: la $\le$ con RHS positivo mantiene la slack $s_2$ basicabile; la $\ge$ con RHS negativo si **moltiplica per $-1$** e diventa una slack $s_3$ — così l'unica artificiale è $\phi$ sulla prima riga.
+
+**(b) Fase 1:** entra $g$ esce $\phi$ (rap $3/3 = 1$) → $\phi^\ast = 0$, base $\{g, s_2, s_3\}$ con $g = 1$, $s_2 = 4$, $s_3 = 12$ (ammissibile).
+**Fase 2:** con $c_B = (4, 0, 0)$, i costi ridotti su $\{h, x_2, w\}$ si calcolano da $y = c_B B^{-1} = (4/3, 0, 0)$: $r_{x_2} = -3 - \tfrac{4}{3} = -\tfrac{13}{3}$ → entra $x_2$, esce $g$ (rapporto $3$). Dopo il pivot, $h$ ha costo ridotto negativo **senza pivot positivi** → **criterio di illimitazione: $P$ è illimitato inferiormente**.
+
+Certificazione nella forma originaria (da esibire sempre): per ogni $t \ge 0$,
+
+$$
+x(t) = (-t,\; 3 + 3t,\; 0), \qquad z(t) = -13t - 9 \to -\infty
+$$
+
+Verifica riga per riga: $R1$: $-3t + 3 + 3t = 3$ (resta stretta), $R2$: $-11t - 9 \le 6$ ✓, $R3$: $3 + t \ge -10$ ✓, segni ✓.
+
+**(c) Sensibilità di $\bar b$:** si prende la base trovata in (b), $B = \{g, s_2, s_3\}$ (dopo la fase 1), e il nuovo $\bar b = (1, 4, 1)$:
+
+$$
+B^{-1} = \begin{pmatrix} \tfrac13 & 0 & 0\\ -\tfrac23 & 1 & 0\\ \tfrac23 & 0 & 1 \end{pmatrix}
+\quad\Rightarrow\quad
+B^{-1}\bar b = \left( \tfrac13,\; \tfrac{10}{3},\; \tfrac53 \right) \ge 0
+$$
+
+→ la base resta **ammissibile** (nessun RHS negativo). L'**ottimalità non è toccata** da $\bar b$ (i costi ridotti non cambiano) — e qui non era comunque ottima: $r_{x_2} = -\tfrac{13}{3} < 0$ ancora. Costo della soluzione di base: $z = 4 \cdot \tfrac13 = \tfrac43$.
+
+**(d) Duale** (il testo lo chiede esplicitamente, non essendci ottima primale): $y_1$ libera ($=$), $y_2 \le 0$ ($\le$ in min), $y_3 \ge 0$ ($\ge$ in min); colonne $x_1$ libera → $=$, $x_2 \ge 0$ → $\le$, $x_3 \le 0$ → $\ge$:
+
+$$
+(D) \quad \max \; 3y_1 + 6y_2 - 10y_3 \quad \text{con} \quad
+\begin{cases}
+3y_1 + 2y_2 + 2y_3 = 4\\
+y_1 - 3y_2 + y_3 \le -3\\
+y_1 - y_2 \ge 1
+\end{cases}
+$$
+
+Il duale è **inammissibile**: da $C_1$, $y_1 = \tfrac{4 - 2y_2 - 2y_3}{3}$; sostituendo in $C_2$ si ottiene $11y_2 - y_3 \ge 13$, ma i segni del duale ($y_2 \le 0$, $y_3 \ge 0$) impongono $11y_2 - y_3 \le 0$ — impossibile. Coerente con la dualità debole: un primale illimitato non può avere duale ammissibile.
+
+> [!TIP]
+> Schema sensibilità col simplesso rivisto (vale sempre): una variazione di **$\bar b$ tocca solo l'ammissibilità** ($B^{-1}\bar b \ge 0?$), una di **$c$ tocca solo l'ottimalità** (ricalcola i costi ridotti), e il nuovo costo è $c_B B^{-1} \bar b_{\text{new}}$. Se entrambi cambiano, controlla entrambi.
 
