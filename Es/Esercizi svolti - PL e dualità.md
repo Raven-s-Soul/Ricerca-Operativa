@@ -358,3 +358,47 @@ Il duale è **inammissibile**: da $C_1$, $y_1 = \tfrac{4 - 2y_2 - 2y_3}{3}$; sos
 > [!TIP]
 > Schema sensibilità col simplesso rivisto (vale sempre): una variazione di **$\bar b$ tocca solo l'ammissibilità** ($B^{-1}\bar b \ge 0?$), una di **$c$ tocca solo l'ottimalità** (ricalcola i costi ridotti), e il nuovo costo è $c_B B^{-1} \bar b_{\text{new}}$. Se entrambi cambiano, controlla entrambi.
 
+***
+
+## 8. Vertici e direzioni estreme del poliedro — Esonero E del 25/11/2025, Esercizio 4
+
+$$
+(P) \quad \max \; x_1 \quad \text{con} \quad
+\begin{cases}
+x_1 + 3x_2 - x_3 \ge -2\\
+3x_1 + 4x_2 - x_3 \ge 0\\
+-x_1 + 4x_2 - 2x_3 \le 13\\
+x_1 + x_2 - x_3 = 0\\
+x_1, x_2, x_3 \ge 0
+\end{cases}
+$$
+
+**a) Poliedro.** L'uguaglianza elimina $x_3 = x_1 + x_2$; sostituendo: il primo vincolo diventa $2x_2 \ge -2$ (sempre vero con $x_2 \ge 0$), il secondo $2x_1 + 3x_2 \ge 0$ (sempre vero), il terzo $-3x_1 + 2x_2 \le 13$. Il poliedro è quindi
+
+$$
+P = \left\{ (x_1, x_2, x_3) : x_1, x_2 \ge 0,\; x_3 = x_1 + x_2,\; 2x_2 \le 13 + 3x_1 \right\}
+$$
+
+— nel piano $(x_1, x_2)$ è un **settoriale chiuso** delimitato dagli assi e dalla retta $2x_2 = 13 + 3x_1$. Forma standard: prima riga moltiplicata per $-1$ (RHS positivo), slack $s_1, s_3$, surplus $s_2$.
+
+**b) Vertici (SBA della forma standard) e direzioni estreme** — enumerazione di tutte le basi con $x_B = B^{-1}\bar b \ge 0$:
+
+| | punto | $s_1$ | $s_2$ | $s_3$ | righe strette |
+|---|---|---|---|---|---|
+| $v_1$ | $(0, 0, 0)$ | 2 | 0 | 13 | C2, C4, $x_1$, $x_2$ |
+| $v_2$ | $\left(0, \tfrac{13}{2}, \tfrac{13}{2}\right)$ | 15 | $\tfrac{39}{2}$ | 0 | C3, C4, $x_1$ |
+
+Uniche due SBA ⇒ **unico spigolo** $[v_1, v_2]$ (su $x_1 = 0$). Cono di ricessione ($Ad = 0$, $d \ge 0$): nel piano $(x_1, x_2)$ è il cono del settore, con **due raggi estremi**:
+
+$$
+d^1 = (1, 0, 1), \qquad d^2 = \left( 2, 3, 5 \right)
+$$
+
+(sono le direzioni dei due lati del settore: $d^1$ sull'asse $x_2 = 0$, $d^2$ parallela alla retta $2x_2 = 13 + 3x_1$). Verifica ricessione, riga per riga: $d^1$: $C_1: 1 + 0 - 1 = 0$ ✓, $C_2: 3 + 0 - 1 = 2 \ge 0$ ✓, $C_3: -1 + 0 - 2 = -3 \le 0$ ✓, $C_4: 0$ ✓; $d^2$: $C_1: 2 + 9 - 5 = 6 \ge 0$ ✓, $C_2: 6 + 12 - 5 = 13 \ge 0$ ✓, $C_3: -2 + 12 - 10 = 0$ ✓, $C_4: 0$ ✓. Per il teorema di rappresentazione: $P = \operatorname{conv}\{v_1, v_2\} + \operatorname{cone}\{d^1, d^2\}$.
+
+**c) Ottima: non esiste — $P$ è illimitato superiormente** per il max: per ogni $t \ge 0$, $x(t) = v_1 + t\,d^1$ è ammissibile (raggio estremo del cono) e il costo vale $x_1(t) = t \to +\infty$. Certificazione d'esame: vertice ammissibile + **direzione estrema con $c \cdot d = 1 > 0$** (vale anche $d^2$: $c \cdot d^2 = 2 > 0$).
+
+> [!TIP]
+> - "Indicare i vertici e le direzioni estreme" si risolve sempre così: forma standard → enumerazione delle basi (vertici = SBA) → cono $Ad = 0, d \ge 0$ (direzioni) → citare il teorema di rappresentazione.
+> - Notare che le "direzioni" **non sono le stesse cose** delle direzioni di crescita del punto (b) dell'esercizio 5: qui sono un oggetto strutturale del poliedro; se una di esse migliora il costo, ecco il collegamento con l'illimitazione — è la stessa trappola dei temi 2022 e 2023 vista dal lato geometrico.
+
