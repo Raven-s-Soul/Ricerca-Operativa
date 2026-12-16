@@ -238,3 +238,59 @@ $$
 > [!CAUTION]
 > Confronto con la faccia buona del tema: l'unico **vertice** è $(-1,1,0)$ con costo 3 — se ti fermi all'enumerazione dei vertici "sembra ottimo". Il vincolo $x_1 + 2x_2 + x_3 \ge 1$ è un'**uguaglianza nascosta** sul raggio (le due disuguaglianze lo intrappolano), e il poliedro non è un poliedro limitato. Controlla sempre i costi ridotti/le direzioni, non solo i vertici.
 
+***
+
+## 6. Verifica di candidati ottima — Secondo appello 23/07/2025 B, Esercizio 4
+
+Tema: *"per ognuno dei vettori $x^a = (0, -1, 6)$, $x^b = (-7/5, 0, 1/5)$, $x^c = (-1, -1, 1)$ indicare se è o non è soluzione ottima del PL, motivando la risposta"*.
+
+$$
+(P) \quad \min \; 3x_1 - 2x_2 + x_3 \quad \text{con} \quad
+\begin{cases}
+3x_1 + 2x_2 - x_3 \le -1\\
+2x_1 - x_2 - x_3 \ge -3\\
+-x_1 + 2x_2 + 3x_3 = 2\\
+3x_1 - 2x_2 \le -1\\
+x_2 \le 0,\; x_3 \ge 0 \quad (x_1 \text{ libera})
+\end{cases}
+$$
+
+**Metodo in due mosse (vale pieno):** ① verifica ammissibilità riga per riga; ② per la ottima, esibisci il **duale ottimo** e chiudi con dualità forte/ortogonalità — non serve "risolvere" il PL.
+
+**① Ammissibilità** (calcolo esatto):
+
+| Punto | C1 | C2 | C3 (eq) | C4 | Segni | Esito |
+|---|---|---|---|---|---|---|
+| $x^a = (0,-1,6)$ | $-8 \le -1$ ✓ | $-4 \ge -3$ **✗** | $16 \ne 2$ **✗** | $2 \le -1$ **✗** | ✓ | **non ammissibile → non ottima** |
+| $x^b = (-7/5, 0, 1/5)$ | $-\tfrac{22}{5} \le -1$ ✓ | $-3 = -3$ ✓ | $2 = 2$ ✓ | $-\tfrac{21}{5} \le -1$ ✓ | ✓ | ammissibile, $z(x^b) = -4$ |
+| $x^c = (-1,-1,1)$ | $-6 \le -1$ ✓ | $0 \ge -3$ ✓ | $2 = 2$ ✓ | $-5 \le -1$ ✓ | ✓ | ammissibile, $z(x^c) = 0$ |
+
+**② Il certificato.** Duale (primale min: $y_1 \le 0$, $y_2 \ge 0$, $y_3$ libera, $y_4 \le 0$; colonne: $=$ per $x_1$ libera, $\ge$ per $x_2 \le 0$, $\le$ per $x_3 \ge 0$):
+
+$$
+(D) \quad \max \; -y_1 - 3y_2 + 2y_3 - y_4 \;\text{ con }\;
+\begin{cases}
+3y_1 + 2y_2 - y_3 + 3y_4 = 3\\
+2y_1 - y_2 + 2y_3 - 2y_4 \ge -2\\
+-y_1 - y_2 + 3y_3 - 2y_4 \le 1
+\end{cases}
+$$
+
+Candidato duale (da complementarità su $x^b$: vincoli attivi C2, C3 e $x_2 = 0$; $y_1 = y_4 = 0$ perché C1, C4 laschi; colonna 3 stretta perché $x_3 > 0$):
+
+$$
+y^{\ast} = (0, 2, 1, 0): \quad
+\begin{array}{ll}
+\text{col 1: } 4 - 1 = 3 \;\checkmark\text{(stretto)} & \text{col 2: } 0 \ge -2 \;\checkmark\text{(lasco, ok: } x_2 = 0)\\
+\text{col 3: } 1 \le 1 \;\checkmark\text{(stretto, ok: } x_3 > 0) & w(y^{\ast}) = -6 + 2 = -4
+\end{array}
+$$
+
+$z(x^b) = -4 = w(y^{\ast})$ → **per dualità forte $x^b$ è ottima** (ed è SBA: le righe strette C2, C3 più $x_2 = 0$ formano una base non degenere). $y^\ast$ è ottima per il duale per lo stesso motivo.
+
+**Per $x^c$: non ottima per dualità debole** — $w(y^{\ast}) = -4 < 0 = z(x^c)$: ogni ammissibile del duale è un **basso** per il primale, quindi un punto con costo strettamente maggiore non può essere ottimo. (Il vertice ottimo è unico: enumerando il poliedro, $x^b$ è l'unico con $z = -4$; gli altri vertici costano $-4/9$ e $4/7$.)
+
+> [!TIP]
+> - Schema d'esame per i "verifica se è ottimo": ammissibilità → duale con la complementarità del punto → uguaglianza dei costi. Per i "non ottima" basta **un** duale ammissibile di valore migliore (dualità debole come coltello: economico e infallibile).
+> - $x^a$ è il diversivo del tema: sembra costruito a tavolino ma viola l'uguaglianza — controlla **tutte** le righe, non la prima che sembra andare bene.
+
