@@ -3,7 +3,7 @@
 > [!NOTE]
 > Scopo di questo file
 >
-> I due tipi di esercizio d'esame non ancora coperti negli `Es/` (formulazione e algoritmi su grafi hanno già i loro file): **risolvere un PL in piccolo** (Fourier-Motzkin e metodo grafico) e **costruire il duale verificando l'ottimalità**. Tutti i valori numerici di questi esempi sono stati verificati con calcolo esatto in frazioni. Richiamo teorico: [Soluzione di problemi di PL](../Esonero%20I/Soluzione%20di%20problemi%20di%20Programmazione%20Lineare.md) e [Teoria della dualità](../Esonero%20I/Teoria%20della%20dualit%C3%A0.md).
+> I due tipi di esercizio d'esame non ancora coperti negli `Es/` (formulazione e algoritmi su grafi hanno già i loro file): **risolvere un PL in piccolo** (Fourier-Motzkin e metodo grafico) e **costruire il duale verificando l'ottimalità**; dal tema 23/02/2026 anche il **simplesso a due fasi** per esteso. Tutti i valori numerici di questi esempi sono stati verificati con calcolo esatto in frazioni. Richiamo teorico: [Soluzione di problemi di PL](../Esonero%20I/Soluzione%20di%20problemi%20di%20Programmazione%20Lineare.md) e [Teoria della dualità](../Esonero%20I/Teoria%20della%20dualit%C3%A0.md).
 
 ## 1. Fourier-Motzkin — proiettare via una variabile
 
@@ -108,3 +108,80 @@ $$
 > Controlli d'esame
 >
 > Errore classico: duale di $\min$ con $x \ge 0$ e vincoli $\ge$ ha vincoli $\le$ — se sbagli il verso, il duale risulta illimitato e la dualità forte non torna. Se calcoli $z^{\ast} \ne w^{\ast}$, almeno uno dei due è sbagliato: fermati e ricontrolla i versi prima di consegnare.
+
+***
+
+## 4. Simplesso a due fasi, duale e ottimi multipli — Esame B del 23/02/2026 (2° appello), Esercizio 3
+
+Testo: *"risolvere il problema all'ottimo utilizzando l'algoritmo del simplesso, indicando la soluzione ottima e il suo costo. Indicare inoltre il duale del problema. Qual è il costo della soluzione ottima del duale?"*
+
+$$
+(P) \quad \min \; 2x_2 - x_4 \quad \text{con} \quad
+\begin{cases}
+-x_1 + 2x_2 - x_3 + x_4 \ge 7\\
+-x_1 + x_2 + 2x_3 - 2x_4 \le 0\\
+x_1 \le 2\\
+x_1, x_2 \ge 0,\; x_4 \le 0 \quad (x_3 \text{ libera})
+\end{cases}
+$$
+
+### Forma standard
+
+Sostituzioni per i segni non standard: $x_4 = -x_4'$ con $x_4' \ge 0$; $x_3 = u - v$ con $u, v \ge 0$ (colonna di $x_3$ **libera** nel duale → vincolo di uguaglianza). Slacks: $s_1$ (surplus sulla $\ge$), $s_2, s_3$:
+
+$$
+\begin{cases}
+-x_1 + 2x_2 - u + v - x_4' - s_1 = 7\\
+-x_1 + x_2 + 2u - 2v - 2x_4' + s_2 = 0\\
+x_1 + s_3 = 2
+\end{cases}
+\qquad \min \; 2x_2 + x_4'
+$$
+
+### Fase 1 (artificiale $\phi$ sulla prima riga)
+
+La prima soluzione di base ha $s_1 = -7 < 0$: serve $\phi$. Base iniziale $\{\phi, s_2, s_3\}$ con $\phi = 7$, $s_2 = 0$ (**degenerata**: RHS nullo), $s_3 = 2$.
+
+| Iter | Entrante | Uscente | Rapporto | Nota |
+|---|---|---|---|---|
+| 1 | $x_2$ | $s_2$ | $0/1 = 0$ | pivot **degenerato** ($\Delta = 0$), $\phi$ resta 7 |
+| 2 | $x_1$ | $s_3$ | $2/1 = 2$ | |
+| 3 | $v$ | $\phi$ | $5/5 = 1$ | $\phi$ esce di base: **fine fase 1, $\phi^\ast = 0$** |
+
+Base finale fase 1: $\{v, x_2, x_1\}$, soluzione $x = (2, 4, -1, 0)$ ammissibile (costo 8, non ancora ottimo).
+
+### Fase 2 (costi $c = (0, 2, 0, 0, 1, 0, 0, 0)$ su $x_1, x_2, u, v, x_4', s_1, s_2, s_3$)
+
+| Iter | Entrante | Uscente | Rapporto |
+|---|---|---|---|
+| 1 | $s_2$ (costo ridotto $-2$) | $x_2$ | $4/1 = 4$ |
+
+Dopo il pivot tutti i costi ridotti sono $\ge 0$: $(x_2: 2,\; x_4': 1,\; u, v, s_1, s_2, s_3: 0)$ → **ottimo**.
+
+**Soluzione ottima di base:** $x^{\ast} = (2, 0, -9, 0)$, $\;z^{\ast} = 0$.
+
+**Non è unica:** $s_1$ ha costo ridotto $0$ → soluzione di base ottima adiacente $(0, 0, -7, 0)$; la direzione $(0, 0, -1, 0)$ (decrescere $x_3$ libera) ha costo $0$ → **raggio ottimo illimitato**. Faccia ottima: $\{(x_1, 0, x_3, 0): 0 \le x_1 \le 2,\; x_3 \le -7 - x_1\}$.
+
+### Duale e verifica
+
+$$
+(D) \quad \max \; 7y_1 + 2y_3 \quad \text{con} \quad
+\begin{cases}
+-y_1 - y_2 + y_3 \le 0 & (x_1 \ge 0)\\
+2y_1 + y_2 \le 2 & (x_2 \ge 0)\\
+-y_1 + 2y_2 = 0 & (x_3 \text{ libera})\\
+y_1 - 2y_2 \ge -1 & (x_4 \le 0)\\
+y_1 \ge 0,\; y_2 \le 0,\; y_3 \le 0 & (\text{versi da } \min)
+\end{cases}
+$$
+
+Il vincolo di uguaglianza forza $y_1 = 2y_2$ con versi opposti → $y_1 = y_2 = 0$; allora $w = 2y_3 \le 0$. **Duale ottimo:** $y^{\ast} = (0,0,0)$, $w^{\ast} = 0$ (coerente con i costi ridotti delle slack nel tableau finale).
+
+**Dualità forte:** $z^{\ast} = w^{\ast} = 0$ ✓. Complementarità: $x_2 = 0$ e $x_4 = 0$ lasciano liberi i vincoli duali 2 e 4 (infatti laschi: $0 < 2$, $0 > -1$); $y^{\ast} = 0$ non forza alcun vincolo primale stretto ✓.
+
+> [!TIP]
+> Scorciatoia da esame (vale i punti del teorema): $\min \; 2x_2 - x_4$ con $x_2 \ge 0$ e $x_4 \le 0$ ha **costo sempre $\ge 0$**. Basta esibire un punto ammissibile con $x_2 = x_4 = 0$ (es. $(0,0,-7,0)$) per concludere $z^{\ast} = 0$ citando il teorema (dualità debole/forte). Il simplesso serve se la richiesta è "utilizzando l'algoritmo".
+
+> [!CAUTION]
+> Trappole di questo tema: $x_3$ **libera** (dimenticare $u - v$ o il vincolo duale di uguaglianza), $x_4 \le 0$ (sostituzione $x_4 = -x_4'$), pivot degenerato in fase 1 ($s_2 = 0$ nella base iniziale: non è cycling, ma va segnalato).
+

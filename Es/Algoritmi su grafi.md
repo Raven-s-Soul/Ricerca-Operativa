@@ -1,7 +1,7 @@
 # Algoritmi su grafi — esempi svolti
 
 > [!NOTE]
-> Due esempi svolti per esteso (cammino minimo e flusso massimo) con la **presentazione che il prof chiede all'esame**: tabelle iter per iter. La teoria è in [Ottimizzazione su grafi](../Esonero%20I/Ottimizzazione%20su%20grafi.md). Per l'albero ricoprente, l'esempio iter-per-iter (Kruskal con vettore COMP) è già nella nota teorica.
+> Tre esempi svolti per esteso (cammino minimo, flusso massimo e **taglio minimo**) con la **presentazione che il prof chiede all'esame**: tabelle iter per iter. La teoria è in [Ottimizzazione su grafi](../Esonero%20I/Ottimizzazione%20su%20grafi.md). Per l'albero ricoprente, l'esempio iter-per-iter (Kruskal con vettore COMP) è già nella nota teorica.
 
 ***
 
@@ -62,3 +62,38 @@ Dopo il passo 3, dal nodo 1 **non si raggiunge nessun altro nodo** nel grafo res
 > [!TIP]
 > - L'**ordine** dei cammini aumentanti può cambiare il numero di passi, non il valore finale.
 > - Mostra sempre il **taglio** a fine algoritmo: senza taglio la soluzione non è "certificata" e all'esame costa punti.
+
+***
+
+## Esercizio 3 — Taglio minimo (Esame B del 23/02/2026, Esercizio 4)
+
+> [!NOTE]
+> ### Rete capacitata, taglio $[S, \bar S]$ con $7 \in S$ e $3 \in \bar S$
+
+**Capacità** $u_{ij}$ (15 archi su nodi $1..7$): $(7,4)=10$, $(3,4)=7$, $(6,7)=5$, $(4,1)=2$, $(1,2)=9$, $(4,2)=2$, $(5,6)=4$, $(5,3)=2$, $(2,3)=11$, $(5,7)=2$, $(3,5)=4$, $(1,3)=10$, $(4,5)=12$, $(6,3)=6$, $(7,1)=5$.
+
+**Definizione (da enunciare):** un taglio $[S, \bar S]$ è una partizione dei nodi con la sorgente in $S$ e il pozzo in $\bar S$; la sua capacità è la somma delle capacità degli archi **uscenti** da $S$ (gli entranti non contano). Il taglio minimo si trova risolvendo il flusso massimo da 7 a 3 e leggendo il taglio dal grafo residuo.
+
+Si parte da $F_0 = 0$ (conservatività verificata in ogni nodo intermedio). Cammini aumentanti (BFS, $\Delta$ = collo di bottiglia):
+
+| Passo | Cammino aumentante | $\Delta$ | Flusso cumulativo |
+|---|---|---|---|
+| 1 | $7 \to 1 \to 3$ | 5 (arco $(7,1)$ satura) | 5 |
+| 2 | $7 \to 4 \to 1 \to 3$ | 2 (arco $(4,1)$ satura) | 7 |
+| 3 | $7 \to 4 \to 2 \to 3$ | 2 (arco $(4,2)$ satura) | 9 |
+| 4 | $7 \to 4 \to 5 \to 3$ | 2 (arco $(5,3)$ satura) | 11 |
+| 5 | $7 \to 4 \to 5 \to 6 \to 3$ | 4 (arco $(5,6)$ satura) | 15 |
+
+Dopo il passo 5 dal nodo 7 **non si raggiunge nessun altro nodo** nel grafo residuo: entrambi gli uscenti da 7 ($(7,4)$ e $(7,1)$) sono saturi → flusso massimo $F^\ast = 15$.
+
+**Flussi finali** (verificati per conservatività nodo per nodo): $(7,4)=10$, $(7,1)=5$, $(4,1)=2$, $(4,2)=2$, $(4,5)=6$, $(1,3)=7$, $(2,3)=2$, $(5,3)=2$, $(5,6)=4$, $(6,3)=4$.
+
+> [!IMPORTANT] Certificato: il taglio trovato
+> $S = \{7\}$ (raggiungibili dal 7 nel residuo), $\bar S = \{1,2,3,4,5,6\}$.
+> Archi uscenti da $S$: $(7,4)$ cap 10 e $(7,1)$ cap 5 → $u[S, \bar S] = 10 + 5 = 15$.
+> $F^\ast = 15 = u[S, \bar S]$ → per il **teorema del flusso massimo = taglio minimo** la soluzione è ottima (e nessun taglio con $7 \in S$, $3 \in \bar S$ può costare meno).
+
+> [!TIP]
+> - Il taglio minimo qui è **banale a vedersi solo a posteriori**: coincide con tutti gli uscenti dalla sorgente. Prima di correrlo a mano, tutti gli altri tagli candidati (es. $S=\{7,4\}$: capacità $5 + 2 + 2 + 12 = 21$) sono più cari.
+> - Domanda tipica del punto 4.3: altri algoritmi esatti per il taglio minimo → **preflow-push (push-relabel)**; la proprietà che certifica l'ottimalità resta $F = u[S,\bar S]$ (dualità debole flusso-taglio: ogni flusso ≤ ogni taglio, e alla fine vale l'uguaglianza).
+> - Complessità di Ford-Fulkerson con BFS (Edmonds-Karp): $O(|V|\,|A|^2)$; dipende dal numero di cammini aumentanti ($\le |A| \cdot u_{\max}$ nella versione generica DFS, che con capacità intere termina ma non è polinomiale).
