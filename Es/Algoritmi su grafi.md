@@ -62,6 +62,7 @@ Dopo il passo 3, dal nodo 1 **non si raggiunge nessun altro nodo** nel grafo res
 > [!TIP]
 > - L'**ordine** dei cammini aumentanti può cambiare il numero di passi, non il valore finale.
 > - Mostra sempre il **taglio** a fine algoritmo: senza taglio la soluzione non è "certificata" e all'esame costa punti.
+> - **Notazione lavagna del prof** (dalle sue tracce): le sequenze dei cammini sono scritte come coppie $(A, B)$ = flusso $A$ proveniente dal nodo $B$ (es. $(3,1)$ = 3 unità che arrivano dal nodo 1); "Flusso" = totale raggiunto, "Delta" = aumento ottenuto con quel cammino. Per il taglio: $S$ = nodi "pieni"/raggiungibili dal residuo, $\bar S$ = nodi non raggiungibili ("che non riesco a toccare"); gli archi del taglio sono quelli che da $S$ si affacciano a $\bar S$.
 
 ***
 
