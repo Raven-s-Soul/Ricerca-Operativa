@@ -185,3 +185,56 @@ Il vincolo di uguaglianza forza $y_1 = 2y_2$ con versi opposti → $y_1 = y_2 = 
 > [!CAUTION]
 > Trappole di questo tema: $x_3$ **libera** (dimenticare $u - v$ o il vincolo duale di uguaglianza), $x_4 \le 0$ (sostituzione $x_4 = -x_4'$), pivot degenerato in fase 1 ($s_2 = 0$ nella base iniziale: non è cycling, ma va segnalato).
 
+***
+
+## 5. PL illimitato superiormente e duale inammissibile — Esame B dell'11/07/2023, Esercizio 1
+
+Tema che **non ha soluzione ottima**: da riconoscere e dimostrare, non da "forzare" col simplesso.
+
+$$
+(P) \quad \max \; -x_1 + 2x_2 \quad \text{con} \quad
+\begin{cases}
+-x_1 + x_2 - 2x_3 = 2\\
+2x_1 + x_2 + 3x_3 \le -1\\
+x_1 + 2x_2 + x_3 \ge 1\\
+x_1 \le 0,\; x_3 \ge 0 \quad (x_2 \text{ libera})
+\end{cases}
+$$
+
+**(a) Forma standard:** $x_2 = u - v$ ($u,v \ge 0$); la $\le$ con RHS negativo si moltiplica per $-1$ ($-2x_1 - x_2 - 3x_3 \ge 1$); surplus $s_1, s_2$ sulle due $\ge$, $\phi$ artificiale:
+
+$$
+\begin{cases}
+-x_1 + u - v - 2x_3 = 2\\
+-2x_1 - u + v - 3x_3 - s_1 = 1\\
+x_1 + 2u - 2v + x_3 - s_2 = 1
+\end{cases}
+$$
+
+**(b) Simplesso → illimitato.** La fase 1 porta alla SBA $x = (-1, 1, 0)$ ($\phi^\ast = 0$, ammissibile; base degenere: tutte e tre le restrizioni sono strette in un punto). In fase 2 la variabile $x_3$ entra con costo ridotto **positivo per il max** (aumenta l'obiettivo), ma la colonna non ha pivot positivi: il rapporto non esiste → **criterio di illimitazione**. Direzione di crescita ammissibile (verificata per ogni $t \ge 0$):
+
+$$
+x(t) = (-1, 1, 0) + t \left( -\tfrac{5}{3}, \tfrac{1}{3}, 1 \right), \qquad z(t) = 3 + \tfrac{7}{3}t \to +\infty
+$$
+
+L'uguaglianza e il terzo vincolo restano **sempre stretti** lungo la direzione (incremento $=0$), il secondo resta soddisfatto (incremento $-2t$), i segni pure: il poliedro è un **raggio**. $P$ è **illimitato superiormente**.
+
+**(c) Duale:** $y_1$ libera (uguaglianza), $y_2 \ge 0$ ($\le$ in max), $y_3 \le 0$ ($\ge$ in max); colonne: $\le$ per $x_1 \le 0$, $=$ per $x_2$ libera, $\ge$ per $x_3 \ge 0$:
+
+$$
+(D) \quad \min \; 2y_1 - y_2 + y_3 \quad \text{con} \quad
+\begin{cases}
+-y_1 + 2y_2 + y_3 \le -1\\
+y_1 + y_2 + 2y_3 = 2\\
+-2y_1 + 3y_2 + y_3 \ge 0\\
+y_2 \ge 0,\; y_3 \le 0
+\end{cases}
+$$
+
+**(d) Il duale è inammissibile.** Sostituendo $y_1 = 2 - y_2 - 2y_3$ (dal vincolo di uguaglianza): il vincolo 1 diventa $y_2 + y_3 \le \tfrac{1}{3}$, il vincolo 3 diventa $y_2 + y_3 \ge \tfrac{4}{5}$ — **incompatibili**. Nessuna intersezione possibile (indipendente dai segni di $y_2, y_3$).
+
+**Coerenza (teoremi da citare):** dualità debole ⇒ se il primale è illimitato il duale non può avere soluzioni ammissibili ✓. La direzione di crescita illimitata del primale **è** la certificazione che si consegna all'esame: punto ammissibile + direzione con $\Delta z > 0$ e crescita compatibile con tutti i vincoli.
+
+> [!CAUTION]
+> Confronto con la faccia buona del tema: l'unico **vertice** è $(-1,1,0)$ con costo 3 — se ti fermi all'enumerazione dei vertici "sembra ottimo". Il vincolo $x_1 + 2x_2 + x_3 \ge 1$ è un'**uguaglianza nascosta** sul raggio (le due disuguaglianze lo intrappolano), e il poliedro non è un poliedro limitato. Controlla sempre i costi ridotti/le direzioni, non solo i vertici.
+
