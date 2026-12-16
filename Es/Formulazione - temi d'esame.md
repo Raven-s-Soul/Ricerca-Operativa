@@ -17,7 +17,7 @@
 | Miscelazione (processi o componenti) | integratori, asfalto | pesi in grammi; indici medi → moltiplica per le tonnellate totali |
 | Pianificazione multi-periodo | vinicola | ricavi anno 1 = budget anno 2 **e** incasso in F.O.; hl→L ×100 |
 | Turnazioni | autisti | versione semplice (copertura per tipo) vs pattern di turno combinati |
-| Trasporto | farmaci, arance | bilancia offerte/domande ($\le$ o $=$); archi vietati = variabili assenti; offerta<domanda → origine fittizia |
+| Trasporto | farmaci, arance, corsi ENAC | bilancia offerte/domande ($\le$ o $=$); archi vietati = variabili assenti; offerta<domanda → origine fittizia |
 
 > [!TIP]
 > Tutti i temi d'esame hanno in genere **un** esercizio di formulazione (quelli qui) + uno di algoritmi (grafico) + uno di PL/dualità. I temi completi con tutti e tre gli esercizi sono nell'indice sotto: gli esercizi non di formulazione sono da svolgere singolarmente.
@@ -37,6 +37,8 @@
 | Esame B 23/07/2025 (2° app.) | PL: simplesso rivisto, duale, teorema | Albero ricoprente (Kruskal o Prim), 16 lati | Definizioni SBA + teorema SBA ottima; verifica vettori candidati |
 | Esame Invernale 2024 | Dijkstra da 8; Prim-Dijkstra da 7; confronto pesi | PL: simplesso, duale, costo duale | 2 domande teoria |
 | Esame B 23/02/2026 (2° app.) | **Formulazione** (asfalto aeroporto) | Teoria | PL: simplesso rivisto + duale |
+| Esame B 20/07/2026 | **Formulazione** (corsi ENAC → [sezione](#esame-b-del-20072026--corsi-enac-trasporto)) | Domanda teoria | PL: min $2x_1+2x_2-3x_4$ con vincolo di uguaglianza e $x_1,x_4\le0$ + teorema; grafi: albero ricoprente 7 vertici/16 lati, soluzioni ottime multiple, complessità |
+| Esame B 01/07/2026 | *(trascrizione in coda — OneNote pag. 187–190)* | | |
 | Esonero A 30/06/2022 | **Formulazione** (tostatrici caffè) | Floyd-Warshall su 5 nodi, cicli negativi | Duale di un PL |
 | Esonero B 30/06/2022 | **Formulazione** (arance) | Ford-Fulkerson (arco b cap 60) | Duale di un PL |
 | Esonero A 11/04/2025 | Prim-Dijkstra/Kruskal su 7 vertici, 16 lati | **Formulazione** (farmaci, variante PLN) | PL 2D: poliedro, vertici, direzioni estreme; teoria |
@@ -212,6 +214,89 @@ $$
 > Trappola
 >
 > Versione più ricca (se il testo ammette **combinare** corse nello stesso turno, es. 30+60+90 = 180): si formulano **pattern di turno** $x_p$ (una variabile per combinazione fattibile di corse dentro 180 min) e i vincoli coprono la domanda per tipo di corsa. È la stessa logica delle turnazioni con pattern del corso.
+
+***
+
+## Esame B del 23/02/2026 — Aeroporto ViaggiareSereni (asfalto)
+
+> [!NOTE]
+>### Esame B del 23/02/2026 (2° appello), Esercizio 1
+
+Temi: l'aeroporto produce conglomerati bituminosi per tre aree (Pista principale, Taxiway, Piazzale aeromobili) combinando quattro componenti presso l'impianto interno.
+
+| Componente | Costo (€/ton) | Resistenza | Flessibilità | Disponibilità (ton) |
+|---|---|---|---|---|
+| Inerte calcareo | 28 | 6 | 5 | 5.000 |
+| Inerte basaltico | 35 | 9 | 4 | 4.000 |
+| Fresato riciclato | 18 | 4 | 6 | 3.500 |
+| Legante bituminoso modificato | 90 | 3 | 10 | 2.000 |
+
+Requisiti per miscela: Pista $4.000$ t con resistenza media $\ge 7{,}5$ e flessibilità media $\ge 5$; Taxiway $3.000$ t con resistenza media $\ge 6{,}5$ e flessibilità media $\ge 5{,}5$; Piazzale $2.500$ t con resistenza media $\ge 7{,}5$ e flessibilità media $\ge 5$.
+
+**Tipologia:** Miscelazione su componenti (qualità *media* per miscela).
+
+**Variabili di decisione:** $x_{k,m}$ = tonnellate del componente $k \in \{Cal, Bas, Fre, Leg\}$ destinate alla miscela $m \in \{Pis, Tax, Pia\}$.
+
+**Funzione obiettivo:**
+$\min \sum_{k,m} c_k\, x_{k,m}$ con $c = (28, 35, 18, 90)$.
+
+**Vincoli:**
+
+$$
+\begin{cases}
+\sum_k x_{k,Pis} = 4000,\quad \sum_k x_{k,Tax} = 3000,\quad \sum_k x_{k,Pia} = 2500 & \text{(fabbisogni a tonnellate fisse)}\\[2pt]
+6x_{Cal,Pis} + 9x_{Bas,Pis} + 4x_{Fre,Pis} + 3x_{Leg,Pis} \ge 7{,}5 \cdot 4000 & \text{(resistenza Pista)}\\
+5x_{Cal,Pis} + 4x_{Bas,Pis} + 6x_{Fre,Pis} + 10x_{Leg,Pis} \ge 5 \cdot 4000 & \text{(flessibilità Pista)}\\
+6x_{Cal,Tax} + 9x_{Bas,Tax} + 4x_{Fre,Tax} + 3x_{Leg,Tax} \ge 6{,}5 \cdot 3000 & \text{(resistenza Taxiway)}\\
+5x_{Cal,Tax} + 4x_{Bas,Tax} + 6x_{Fre,Tax} + 10x_{Leg,Tax} \ge 5{,}5 \cdot 3000 & \text{(flessibilità Taxiway)}\\
+6x_{Cal,Pia} + 9x_{Bas,Pia} + 4x_{Fre,Pia} + 3x_{Leg,Pia} \ge 7{,}5 \cdot 2500 & \text{(resistenza Piazzale)}\\
+5x_{Cal,Pia} + 4x_{Bas,Pia} + 6x_{Fre,Pia} + 10x_{Leg,Pia} \ge 5 \cdot 2500 & \text{(flessibilità Piazzale)}\\[2pt]
+\sum_m x_{Cal,m} \le 5000,\quad \sum_m x_{Bas,m} \le 4000,\quad \sum_m x_{Fre,m} \le 3500,\quad \sum_m x_{Leg,m} \le 2000 & \text{(disponibilità)}
+\end{cases}
+$$
+
+**Non negatività:** $x_{k,m} \ge 0$.
+
+> [!CAUTION]
+> Gli indici sono **medie**: il vincolo $\frac{\sum_k ind_k\, x_{k,m}}{\sum_k x_{k,m}} \ge \bar{ind}$ è lineare **solo perché** il denominatore è fissato dai vincoli di fabbisogno, e si porta a destra come $\bar{ind} \cdot \text{tonnellate}$. Con tonnellate libere sarebbe un vincolo frazionario (non PL). Disponibilità totale 14.500 t > fabbisogno 9.500 t: offerte in **surplus**, $\le$ corrette.
+
+***
+
+## Esame B del 20/07/2026 — Corsi ENAC (trasporto)
+
+> [!NOTE]
+>### Esame B del 20/07/2026, Esercizio 1
+
+Temi: l'ENAC eroga corsi di aggiornamento obbligatorio per il personale di assistenza a terra in 4 aeroporti (OLB, TRN, NAP, FLR) con istruttori di 3 centri di formazione accreditati (Roma, Milano, Catania). Ore docenza disponibili: Roma 75, Milano 60, Catania 45. Fabbisogno aeroporti: OLB 35, TRN 42, NAP 48, FLR 40. Il costo orario (viaggio + trasferta + pernottamento + organizzazione) dipende dal centro di provenienza:
+
+| Centro | OLB | TRN | NAP | FLR |
+|---|---|---|---|---|
+| **Roma** | 72 | 58 | 48 | 56 |
+| **Milano** | 48 | 46 | 74 | 92 |
+| **Catania** | 84 | 71 | 65 | 81 |
+
+Le ore di un aeroporto possono essere coperte da più centri e ogni centro può servire più aeroporti. **Tutti i fabbisogni devono essere soddisfatti.**
+
+**Tipologia:** Problema del trasporto (ore di docenza, offerta > domanda).
+
+**Variabili di decisione:** $x_{ij}$ = ore di docenza dal centro $i \in \{Rm, Mi, Ct\}$ all'aeroporto $j \in \{OLB, TRN, NAP, FLR\}$.
+
+**Funzione obiettivo:**
+$\min \sum_{i,j} c_{ij}\, x_{ij}$ con la tabella costi sopra.
+
+**Vincoli:**
+
+$$
+\begin{cases}
+\sum_j x_{Rm,j} \le 75,\quad \sum_j x_{Mi,j} \le 60,\quad \sum_j x_{Ct,j} \le 45 & \text{(ore disponibili: totale 180)}\\
+\sum_i x_{i,OLB} = 35,\quad \sum_i x_{i,TRN} = 42,\quad \sum_i x_{i,NAP} = 48,\quad \sum_i x_{i,FLR} = 40 & \text{(fabbisogni: totale 165)}
+\end{cases}
+$$
+
+**Non negatività:** $x_{ij} \ge 0$.
+
+> [!CAUTION]
+> Offerta (180 h) **>** domanda (165 h): le origini hanno $\le$ (possono avanzare ore), le destinazioni **$=$** perché il testo impone "tutti i fabbisogni devono essere soddisfatti" (equivalenti a $\ge$ con costi positivi). Se si volesse un trasporto bilanciato, si aggiunge una **destinazione fittizia** da 15 h a costo 0.
 
 ***
 
