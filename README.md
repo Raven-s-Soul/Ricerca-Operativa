@@ -29,7 +29,7 @@
 >    - Algoritmo del simplesso
 >    - Algoritmo di Fourier-Motzkin
 >    - Interpretazione geometrica del simplesso
->    - [Es](./Es/)  
+>    - [Esercizi svolti: Fourier-Motzkin e metodo grafico](<./Es/Esercizi svolti - PL e dualità.md>)  
 >
 >1. [Ottimizzazione su grafi](Esonero%20I/Ottimizzazione%20su%20grafi.md)
 >    - Elementi di teoria dei grafi (definizioni, rappresentazioni)
@@ -45,6 +45,7 @@
 >    - Condizioni di complementarità
 >    - Interpretazione economica del duale
 >    - Analisi di sensitività
+>    - [Esercizi svolti: duale e complementarità](<./Es/Esercizi svolti - PL e dualità.md>)
 >
 ></details>
 
