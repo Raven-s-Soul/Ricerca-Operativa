@@ -38,7 +38,7 @@
 | Esame Invernale 2024 | Dijkstra da 8; Prim-Dijkstra da 7; confronto pesi | PL: simplesso, duale, costo duale | 2 domande teoria |
 | Esame B 23/02/2026 (2° app.) | **Formulazione** (asfalto aeroporto) | Teoria | PL: simplesso rivisto + duale |
 | Esame B 20/07/2026 | **Formulazione** (corsi ENAC → [sezione](#esame-b-del-20072026--corsi-enac-trasporto)) | Domanda teoria | PL: min $2x_1+2x_2-3x_4$ con vincolo di uguaglianza e $x_1,x_4\le0$ + teorema; grafi: albero ricoprente 7 vertici/16 lati, soluzioni ottime multiple, complessità |
-| Esame B 01/07/2026 | *(trascrizione in coda — OneNote pag. 187–190)* | | |
+| Esame B 01/07/2026 | Domanda teoria | PL: tra $A=(0,0,0,0)$, $B=(1/3,0,2/3,0)$, $C=(-1,-1,1,0)$ quale è ottima? (max $2x_1+2x_2-3x_4$) | PL: max $x_1-2x_2$: ottimo/impossibile/illimitato + duale + teorema; grafi: Dijkstra dal nodo 7 su 7 nodi e 18 archi [?], ottime multiple, complessità. *(nessun esercizio di formulazione; soluzioni del prof a penna su OneNote 188–190: trascrizione in coda)* |
 | Esonero A 30/06/2022 | **Formulazione** (tostatrici caffè) | Floyd-Warshall su 5 nodi, cicli negativi | Duale di un PL |
 | Esonero B 30/06/2022 | **Formulazione** (arance) | Ford-Fulkerson (arco b cap 60) | Duale di un PL |
 | Esonero A 11/04/2025 | Prim-Dijkstra/Kruskal su 7 vertici, 16 lati | **Formulazione** (farmaci, variante PLN) | PL 2D: poliedro, vertici, direzioni estreme; teoria |

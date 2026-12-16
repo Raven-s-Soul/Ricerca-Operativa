@@ -1,7 +1,7 @@
 # Algoritmi su grafi — esempi svolti
 
 > [!NOTE]
-> Tre esempi svolti per esteso (cammino minimo, flusso massimo e **taglio minimo**) con la **presentazione che il prof chiede all'esame**: tabelle iter per iter. La teoria è in [Ottimizzazione su grafi](../Esonero%20I/Ottimizzazione%20su%20grafi.md). Per l'albero ricoprente, l'esempio iter-per-iter (Kruskal con vettore COMP) è già nella nota teorica.
+> Sei esempi svolti per esteso (cammino minimo, flusso massimo, **taglio minimo**, **Floyd-Warshall**, **Prim-Dijkstra con ottime multiple**, **flusso da un flusso iniziale + sensibilità di capacità**) con la **presentazione che il prof chiede all'esame**: tabelle iter per iter. La teoria è in [Ottimizzazione su grafi](../Esonero%20I/Ottimizzazione%20su%20grafi.md). Per l'albero ricoprente, l'esempio iter-per-iter (Kruskal con vettore COMP) è già nella nota teorica.
 
 ***
 
@@ -168,3 +168,72 @@ Dopo il passo 5 dal nodo 7 **non si raggiunge nessun altro nodo** nel grafo resi
 > - Il taglio minimo qui è **banale a vedersi solo a posteriori**: coincide con tutti gli uscenti dalla sorgente. Prima di correrlo a mano, tutti gli altri tagli candidati (es. $S=\{7,4\}$: capacità $5 + 2 + 2 + 12 = 21$) sono più cari.
 > - Domanda tipica del punto 4.3: altri algoritmi esatti per il taglio minimo → **preflow-push (push-relabel)**; la proprietà che certifica l'ottimalità resta $F = u[S,\bar S]$ (dualità debole flusso-taglio: ogni flusso ≤ ogni taglio, e alla fine vale l'uguaglianza).
 > - Complessità di Ford-Fulkerson con BFS (Edmonds-Karp): $O(|V|\,|A|^2)$; dipende dal numero di cammini aumentanti ($\le |A| \cdot u_{\max}$ nella versione generica DFS, che con capacità intere termina ma non è polinomiale).
+
+***
+
+## Esercizio 5 — Prim-Dijkstra efficiente con ottime multiple — Esame A del 15/07/2022, Esercizio 2
+
+Grafo **non orientato** pesato, 9 vertici, 15 lati: $a(1,2)4$, $b(1,3)4$, $c(1,4)8$, $d(2,5)3$, $e(3,5)4$, $f(3,6)6$, $g(3,7)3$, $h(4,7)4$, $i(4,9)4$, $j(6,7)9$, $k(7,9)5$, $l(6,9)3$, $m(6,8)7$, $n(2,8)4$, $o(5,8)2$.
+
+**2.1 Prim-Dijkstra (versione efficiente, coda di candidati) partendo dal vertice 6:**
+
+| iter | lati candidati uscenti da S | scelto | $S$ dopo |
+|---|---|---|---|
+| 1 | $f6, j9, l3, m7$ | $l$ (6,9) | {6,9} |
+| 2 | $f6, j9, m7, i4, k5$ | $i$ (4,9) | {4,6,9} |
+| 3 | $f6, j9, m7, k5, h4$ | $h$ (4,7) | {4,6,7,9} |
+| 4 | $f6, j9, m7, k5, g3, e4, b4$ | $g$ (3,7) | {3,4,6,7,9} |
+| 5 | $f6, j9, m7, k5, e4, b4$ | $b$ (1,3) — **pari con $e$** | {1,3,4,6,7,9} |
+| 6 | $f6, j9, m7, k5, e4, a4, d3$ | $d$ (2,5) | {1,2,3,4,6,7,9} |
+| 7 | $f6, j9, m7, k5, e4, a4$ | $a$ (1,2) — **pari con $e$** | +2 |
+| 8 | $f6, j9, m7, k5, e4, o2, n4$ | $o$ (5,8) | tutti e 9 |
+
+Peso dell'albero $\{l, i, h, g, b, d, a, o\}$: $3+4+4+3+4+3+4+2 = \mathbf{27}$.
+
+**2.2 Esistono più soluzioni ottime? SÌ.** Enumerando tutti gli alberi ricoprenti (verificato per forza bruta sulle $\binom{15}{8}$ scelte), gli MST di peso minimo sono **tre**, tutti di peso 27:
+
+$$
+\{a,b,d,g,h,i,l,o\}, \qquad \{a,d,e,g,h,i,l,o\}, \qquad \{b,d,e,g,h,i,l,o\}
+$$
+
+Il meccanismo è lo **spezzamento del pari $b$/$e$** (entrambi peso 4): $e(3,5)$ può sostituire $b(1,3)$ o $a(1,2)$ mantenendo connettività e peso. All'esame: mostra i due alberi e spiega che la non unicità viene dai pesi intercambiabili lungo i cicli, non da un errore di Prim.
+
+**2.3 Se $w(e) = 2$:** Prim da 6 cambia solo dopo $g$: entra subito $e$ (poi $o2$, $d3$, e infine $b4$ con pari su $a/n$) → albero $\{l, i, h, g, e, o, d, b\}$ peso $\mathbf{25}$. MST ottimi (veriﬁcati): $\{a,d,e,g,h,i,l,o\}$ e $\{b,d,e,g,h,i,l,o\}$ — resta la parità $a$/$b$.
+
+> [!TIP]
+> - "Esistono più ottime?" si risponde **esibendo due alberi**, non con teoria: basta un pari gestito male per perderlo. Dopo l'esecuzione, controlla i lati scartati con peso pari a uno scelto il cui scambio resta un albero.
+> - Il test "lato scartato $f$, lato scelto $g$ di pari peso, scambio valido": $f$ chiude con $S$ un ciclo; se tutti gli altri lati di quel ciclo hanno peso ≥ pari, lo scambio è ottimo.
+
+***
+
+## Esercizio 6 — Flusso massimo DA UN FLUSSO INIZIALE + sensibilità — Esame A del 12/09/2024, Esercizio 2
+
+Rete con sorgente 9, pozzo 8. La tabella dà **flusso iniziale** $f$ e capacità $u$:
+
+| arco | $a$ 9→2 | $b$ 9→1 | $c$ 9→3 | $d$ 1→5 | $e$ 5→8 | $f$ 2→4 | $g$ 4→3 | $h$ 3→6 | $i$ 4→1 | $l$ 5→7 | $m$ 6→7 | $n$ 7→4 | $o$ 7→8 | $p$ 6→8 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| $f$ | 0 | 1 | 1 | 1 | 0 | 0 | 1 | 2 | 0 | 1 | 2 | 1 | 2 | 0 |
+| $u$ | 5 | 1 | 15 | 6 | 2 | 4 | 3 | 7 | 3 | 4 | 5 | 4 | 20 | 3 |
+
+**2.1 Il flusso iniziale È ammissibile:** $f \le u$ ovunque; conservazione: nodo 1 entra $1(b)+0(i)$ ed esce $1(d)$; nodo 2: $0=0$; 3: entra $1(c)+1(g)$, esce $2(h)$; 4: entra $1(n)$, esce $1(g)$; 5: entra $1(d)$, esce $1(l)$; 6: entra $2(h)$, esce $2(m)$; 7: entra $1(l)+2(m)$, esce $1(n)+2(o)$. Valore $F = 2$ (uscenti da 9: $0+1+1$; entranti in 8: $0+2+0$ ✓).
+
+**Ford-Fulkerson sul grafo residuo** (i cammini possono usare archi **all'indietro** = ridurre flusso esistente):
+
+| iter | cammino aumentante | Δ | $F$ |
+|---|---|---|---|
+| 1 | $9 \to 3 \to 6 \to 8$ | 3 ($p$ satura) | 5 |
+| 2 | $9 \to 2 \to 4 \to 7 \to 8$ — **arco $(4,7)$ all'indietro**: $n: 1 \to 0$ | 1 (si svuota $n$) | 6 |
+| 3 | $9 \to 3 \to 6 \to 7 \to 8$ | 2 ($m$ residuo) | 8 |
+| 4 | $9 \to 2 \to 4 \to 1 \to 5 \to 8$ | 2 ($e$ satura) | 10 |
+| 5 | $9 \to 2 \to 4 \to 1 \to 5 \to 7 \to 8$ | 1 ($a$ satura) | **11** |
+
+Flussi finali: $a4, b1, c6, d4, e2, f4, g1, h7, i3, l2, m4, n0, o6, p3$ (conservativi: verificato nodo per nodo). Nel residuo dal 9 si raggiungono solo $\{2,3,4,9\}$.
+
+> [!IMPORTANT] Certificato
+> $S = \{2,3,4,9\}$, $\bar S = \{1,5,6,7,8\}$: archi del taglio $b$ (1) + $h$ (7) + $i$ (3) = $11 = F^\ast$ → ottimo.
+
+**2.3 Se $u(i) = 7$:** dalla soluzione ottima precedente, un solo nuovo cammino: $9 \to 3 \to 4 \to 1 \to 5 \to 7 \to 8$ (usando $(4,3)$ **all'indietro**: $g: 1 \to 0$), Δ = 1 → $F^\ast = 12$. **Nuovo** taglio ottimo: $S = \{2,3,9\}$ con $b(1) + f(4) + h(7) = 12$.
+
+> [!CAUTION]
+> - Aumentare $u(i)$ da 3 a 7 (**+4**) fa crescere il flusso di **solo 1**: dopo il primo guadagno il collo di bottiglia si sposta su $f$. Regola da scrivere: $+\Delta u$ su un arco del taglio ottimo **non** garantisce $+\Delta$ di flusso — dipende dai tagli alternativi (qui ne spunta uno nuovo che non contiene $i$).
+> - Partire da un flusso dato non cambia l'algoritmo: si lavora sempre sul **residuo**; l'unica novità sono i cammini con archi indietro (che qui disfano $n$ e poi $g$). Molti perdono punti dimenticando che esistono.
