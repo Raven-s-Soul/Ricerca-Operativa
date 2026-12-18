@@ -7,7 +7,7 @@
 >
 > Confronto teorico: [Ottimizzazione su grafi](../Esonero%20I/Ottimizzazione%20su%20grafi.md) e [Soluzione di problemi di PL](../Esonero%20I/Soluzione%20di%20problemi%20di%20Programmazione%20Lineare.md).
 >
-> Avanzamento: 3/22 foto elaborate per esteso (Kruskal 20-33-04, Kruskal 20-33-08, Prim 20-33-11) + 8 identificate a bassa risoluzione (sotto). Le altre 11 in coda.
+> Avanzamento: 3/22 foto elaborate per esteso (Kruskal 20-33-04, Kruskal 20-33-08, Prim 20-33-11) + 11 identificate a bassa risoluzione (sotto). Le altre 8 in coda: 20-33-10B, 20-33-11B, 20-34-12B, 20-34-13, 20-34-13B, 20-34-15B, 20-34-17, 20-34-18.
 
 ## Identificazioni preliminari a bassa risoluzione (da RICONTROLLARE)
 
@@ -25,6 +25,7 @@
 | 20-34-14 | **Simplesso (PL)**: due tabelle pivot successive (riga costo in alto, variabili di base a sinistra, colonna dx) separate da testo con soluzione di base $x_i$ e valore $f$ |
 | 20-34-12 | **Simplesso/PL** (pagine fitte di formule numerate in due colonne: test del rapporto minimo, formule di pivot — non è un grafo) $[?]$ |
 | 20-34-16 | **Ford-Fulkerson**: testo tipo teorema, grafo a livelli con sorgente a sinistra e pozzo a destra, passi del metodo, tabellina capacità/flussi $[?]$ |
+| 20-34-15 | **Floyd-Warshall**: serie di matrici quadrate $n\times n$ una sotto l'altra (una per iterazione $D^{(k)}$), nessuna tabella rettangolare né grafo $[?]$ |
 
 > [!WARNING]
 > Queste righe sono **solo identificazioni**: nessuno di questi contenuti è verificato cifra per cifra. Le semibande ad alta risoluzione (≤24 KB, 700px) sono pronte in `%LOCALAPPDATA%\hermes\cache\scratch\ro-foto\` per la trascrizione completa quando l'API vision torna stabile (soglia payload crollata da ~25 KB a ~5 KB in serata).
