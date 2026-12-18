@@ -237,3 +237,37 @@ Flussi finali: $a4, b1, c6, d4, e2, f4, g1, h7, i3, l2, m4, n0, o6, p3$ (conserv
 > [!CAUTION]
 > - Aumentare $u(i)$ da 3 a 7 (**+4**) fa crescere il flusso di **solo 1**: dopo il primo guadagno il collo di bottiglia si sposta su $f$. Regola da scrivere: $+\Delta u$ su un arco del taglio ottimo **non** garantisce $+\Delta$ di flusso — dipende dai tagli alternativi (qui ne spunta uno nuovo che non contiene $i$).
 > - Partire da un flusso dato non cambia l'algoritmo: si lavora sempre sul **residuo**; l'unica novità sono i cammini con archi indietro (che qui disfano $n$ e poi $g$). Molti perdono punti dimenticando che esistono.
+
+***
+
+## Esercizio 7 — Dijkstra con pari e arco "al contrario" — Esame B del 01/07/2026, Esercizio 4
+
+Digrafo pesato, 7 nodi, 18 archi $(i,j)\,|\,$peso: $(7,4)|10$ $(3,4)|7$ $(6,7)|5$ $(3,7)|11$ $(4,1)|9$ $(1,2)|9$ $(4,2)|2$ $(5,6)|4$ $(5,3)|12$ $(2,3)|11$ $(5,7)|2$ $(3,5)|4$ $(1,3)|1$ $(4,5)|12$ $(6,3)|6$ $(7,1)|5$ $(2,1)|6$ $(1,6)|8$. Cammino minimo **dal nodo 7** verso tutti.
+
+**Dijkstra versione efficiente** (etichette $d[\cdot]$, $\infty$ iniziale, $d[7]=0$):
+
+| estratto | rilassa | effetto |
+|---|---|---|
+| $7$ ($d=0$) | $(7,4): 10$; $(7,1): 5$ | $d[4]=10$, $d[1]=5$ |
+| $1$ ($5$) | $(1,2): 14$; $(1,3): 6$; $(1,6): 13$ | $d[2]=14$, $d[3]=6$, $d[6]=13$ |
+| $3$ ($6$) | $(3,4): 13$; $(3,7): 17$; $(3,5): 10$ | $d[4]$ **non** migliora (13 > 10); $d[5]=10$ |
+| $4$ ($10$) — **pari con 5** | $(4,1): 19$; $(4,2): 12$; $(4,5): 22$ | $d[2]: 14 \to 12$ ✓ |
+| $5$ ($10$) | $(5,6): 14$; $(5,3): 22$; $(5,7): 12$ | nessuno migliora |
+| $2$ ($12$) | $(2,3): 23$; $(2,1): 18$ | nessuno |
+| $6$ ($13$) | $(6,7): 18$; $(6,3): 19$ | nessuno |
+
+Ordine di aggiunta in $S$: $7, 1, 3, 4/5 \text{ (pari }10\text{)}, 2, 6$. Distanze ottime: $d[1]=5$, $d[3]=6$, $d[4]=10$, $d[5]=10$, $d[2]=12$, $d[6]=13$.
+
+**Cammino ottimo $7 \to 6$: peso 13**, $7 \to 1 \to 6$ ($5 + 8$).
+
+**4.2 Ottime multiple? NO.** Contando i cammini minimi per nodo (verificato per enumerazione): esattamente **uno** per ogni destinazione. Va motivato: l'alternativa $7 \to 1 \to 3 \to 5 \to 6$ costa $14 > 13$, e l'arco $(6,7)$ punta **verso la sorgente** quindi non può mai aiutare a raggiungere 6.
+
+**4.3 Complessità** (versioni di Dijkstra, da discutere come chiede il tema):
+- versione **banale** (scansione lineare del minimo): $O(|V|^2)$ — bene con grafi densi;
+- versione **efficiente** con coda di priorità (quella del corso): $O(|A| \log |V|)$ con binary heap + decrease-key, o $O(|A| \log |A|)$ con PQ "pigra" (inserimenti duplicati);
+- **Fibonacci heap**: $O(|A| + |V| \log |V|)$, teorica.
+Differenze: dipende da come si estrae/minimizza e dal costo della decrease-key; con archi non negativi — prerequisito di Dijkstra — tutte danno l'albero dei cammini minimi.
+
+> [!CAUTION]
+> - L'arco $(6,7)$ (e $(5,7)$) entrano **nella** sorgente: quando si rilassa 6 o 5 non aggiornano 7 già in $S$ — trappola del tema: qualcuno "raggiunge 6 passando per 7→…→6" e si confonde.
+> - Nota la **pari a 10** tra 4 e 5: qualunque dei due esca per primo l'albero e le distanze non cambiano; se cambiando ordine cambiano i *genitori*, entrambi gli alberi sono ugualmente ottimi — ma qui di cammini minimi multipli non ce n'è nessuno.

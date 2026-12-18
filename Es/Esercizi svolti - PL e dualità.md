@@ -402,3 +402,88 @@ $$
 > - "Indicare i vertici e le direzioni estreme" si risolve sempre così: forma standard → enumerazione delle basi (vertici = SBA) → cono $Ad = 0, d \ge 0$ (direzioni) → citare il teorema di rappresentazione.
 > - Notare che le "direzioni" **non sono le stesse cose** delle direzioni di crescita del punto (b) dell'esercizio 5: qui sono un oggetto strutturale del poliedro; se una di esse migliora il costo, ecco il collegamento con l'illimitazione — è la stessa trappola dei temi 2022 e 2023 vista dal lato geometrico.
 
+***
+
+## 9. Esame B del 01/07/2026 — verifica dei candidati + PL con variabili libere
+
+*(trascritto dal tema incollato nelle pagine OneNote del PDF lezioni — 14/09/2026, file "Esame_260701_B")*
+
+### 9.1 — "Uno tra $A$, $B$, $C$ è soluzione ottima?" (Esercizio 2)
+
+$$
+(P) \quad \max \; 2x_1 + 2x_2 - 3x_4 \quad \text{con} \quad
+\begin{cases}
+2x_1 + x_2 - x_3 - 3x_4 \ge -2\\
+-x_1 + x_2 + 2x_3 + x_4 \le 1\\
+2x_1 - 3x_2 - x_3 - 3x_4 = 0\\
+x_1 \ge 0,\; x_2, x_4 \le 0 \quad (x_3 \text{ libera})
+\end{cases}
+\qquad
+\begin{array}{l}
+A = (0,0,0,0)\\
+B = (\tfrac13, 0, \tfrac23, 0)\\
+C = (-1, -1, 1, 0)
+\end{array}
+$$
+
+**① Ammissibilità** (esatto): $A$: tutte le righe soddisfatte, $z(A) = 0$ ✓ ammissibile. $B$: $C_1: \tfrac23 + 0 - \tfrac23 - 0 = 0 \ge -2$ ✓; $C_2: -\tfrac13 + 0 + \tfrac43 + 0 = 1$ (stretta) ✓; $C_3: \tfrac23 - 0 - \tfrac23 = 0$ ✓; segni ✓, $z(B) = \tfrac23$. $C$: $C_1: -2 - 1 - 1 - 0 = -4 \ngeq -2$ **✗** (anche $C_2: 2 \nleq 1$ e $x_1 \ge 0$ violato) → **non ammissibile, non ottima**.
+
+**② Certificato per $B$** — duale ($y_1 \le 0$ perché $\ge$ in max, $y_2 \ge 0$, $y_3$ libera; colonne: $\ge c_1$ per $x_1 \ge 0$, $\le c_2$ per $x_2 \le 0$, $=$ per $x_3$ libera, $\le c_4$ per $x_4 \le 0$):
+
+$$
+(D) \;\min\; -2y_1 + y_2 \;\text{ con }\;
+\begin{cases}
+2y_1 - y_2 + 2y_3 \ge 2\\
+y_1 + y_2 - 3y_3 \le 2\\
+-y_1 + 2y_2 - y_3 = 0\\
+-3y_1 + y_2 - 3y_3 \le -3
+\end{cases}
+$$
+
+Da complementarità su $B$ (attive: $C_2$, $C_3$, $x_1 > 0$, $x_3$ libera; $C_1$ lasca → $y_1 = 0$): si ottiene
+
+$$
+y^\ast = \left(0, \tfrac23, \tfrac43\right): \quad
+\begin{array}{ll}
+\text{col 1: } -\tfrac23 + \tfrac83 = 2 \;\checkmark\text{stretto} & \text{col 2: } \tfrac23 - 4 = -\tfrac{10}{3} \le 2 \;\checkmark\\
+\text{col 3: } \tfrac43 - \tfrac43 = 0 \;\checkmark & \text{col 4: } -\tfrac{10}{3} \le -3 \;\checkmark\\
+w(y^\ast) = \tfrac23 = z(B) & \Rightarrow \; B \textbf{ è ottima } (z^\ast = \tfrac23)
+\end{array}
+$$
+
+**Risposta d'esame:** $A$ ammissibile ma **non ottima** ($0 < \tfrac23 = w(y^\ast)$, dualità debole); $B$ **ottima**; $C$ **non ammissibile** (viola $C_1$). Enumerando le SBA il massimo è proprio $\tfrac23$ (le altre SBA valgono $0$ e $\tfrac35$).
+
+### 9.2 — max $x_1 - 2x_2$ con $x_1, x_2$ libere (Esercizio 3)
+
+$$
+(P) \quad \max \; x_1 - 2x_2 \quad \text{con} \quad
+\begin{cases}
+x_1 - 3x_2 \le 4\\
+-x_1 + x_2 \ge 0\\
+3x_1 + 2x_2 \le 15\\
+-x_1 \ge -4
+\end{cases}
+\qquad (x_1, x_2 \textbf{ libere: non c'è non-negatività!})
+$$
+
+**(a)** Il poliedro **non ha vertice all'origine né assi come bordi**: l'intersezione dei semipiani è un triangolo **non limitato** con i soli vertici $(-2, -2)$ (dove si incontrano $C_1$ e $C_2$) e $(3, 3)$ ($C_2 \cap C_3$), più la direzione estrema $(-1, 0)$. Valutazioni: $z(-2,-2) = 2$, $z(3,3) = -3$, e lungo la direzione $z$ **decresce** ($\Delta z = -1$ per passo). Quindi **(a) esiste l'ottima: $x^\ast = (-2, -2)$, $z^\ast = 2$** — né inammissibile né illimitato (ma il poliedro illimitato va detto: l'illimitazione *geometrica* non implica illimitazione *del costo*).
+
+**(b)** Duale (max: $\le \to y \ge 0$, $\ge \to y \le 0$; $x$ libere $\to$ vincoli di uguaglianza):
+
+$$
+(D) \quad \min \; 4y_1 + 15y_3 - 4y_4 \quad \text{con} \quad
+\begin{cases}
+y_1 - y_2 + 3y_3 - y_4 = 1\\
+-3y_1 + y_2 + 2y_3 = -2\\
+y_1, y_3 \ge 0,\; y_2, y_4 \le 0
+\end{cases}
+$$
+
+**(c)** Costo ottimo del duale: $y^\ast = (\tfrac12, -\tfrac12, 0, 0)$ è duale ammissibile e $w(y^\ast) = 4 \cdot \tfrac12 = 2 = z^\ast$ → il costo ottimo del duale esiste e vale **2** (verifica: col1 $\tfrac12 + \tfrac12 = 1$ ✓, col2 $-\tfrac32 - \tfrac12 = -2$ ✓, segni ✓).
+
+**(d)** Teorema da enunciare: **dualità forte** (se uno dei due problemi ha ottima finita, anche l'altro sì e i costi coincidono) — è quello che giustifica "$w^\ast = z^\ast = 2$"; in alternativa il teorema fondamentale della PL (se esiste ottima, esiste un vertice ottimo) per la parte (a).
+
+> [!CAUTION]
+> - Il tema 2026 è costruito sulla **non-negatività assente** in (9.2): i vincoli $x_1, x_2 \ge 0$ NON ci sono — disegnarli è l'errore più comune (darebbe vertici inventati come $(0,0)$, $(4,0)$…).
+> - In (9.1) il vincolo di uguaglianza rende il segno di $x_3$ "libero" di fatto: occhio al vincolo duale di **uguaglianza** sulla colonna 3.
+
