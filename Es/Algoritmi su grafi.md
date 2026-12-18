@@ -271,3 +271,34 @@ Differenze: dipende da come si estrae/minimizza e dal costo della decrease-key; 
 > [!CAUTION]
 > - L'arco $(6,7)$ (e $(5,7)$) entrano **nella** sorgente: quando si rilassa 6 o 5 non aggiornano 7 già in $S$ — trappola del tema: qualcuno "raggiunge 6 passando per 7→…→6" e si confonde.
 > - Nota la **pari a 10** tra 4 e 5: qualunque dei due esca per primo l'albero e le distanze non cambiano; se cambiando ordine cambiano i *genitori*, entrambi gli alberi sono ugualmente ottimi — ma qui di cammini minimi multipli non ce n'è nessuno.
+
+***
+
+## Esercizio 8 — Albero ricoprente minimo (Kruskal) con ottime multiple da escludere — Esame B del 20/07/2026, Esercizio 4
+
+Grafo **non orientato**, 7 vertici, 16 lati $(i,j)\,|\,$peso: $(6,3)|6$ $(2,5)|5$ $(2,6)|8$ $(5,7)|10$ $(3,7)|7$ $(6,5)|5$ $(1,2)|9$ $(1,7)|2$ $(4,6)|4$ $(1,3)|11$ $(4,5)|4$ $(3,4)|4$ $(2,3)|1$ $(4,7)|12$ $(3,5)|11$ $(2,7)|9$.
+
+**Kruskal iter-per-iter** (lati ordinati per peso crescente; si prende un lato solo se unisce due componenti distinte):
+
+| # | lato | peso | decisione | costo cumulato |
+|---|---|---|---|---|
+| 1 | $(2,3)$ | 1 | **preso** | 1 |
+| 2 | $(1,7)$ | 2 | **preso** | 3 |
+| 3 | $(3,4)$ | 4 | **preso** | 7 |
+| 4 | $(4,5)$ | 4 | **preso** | 11 |
+| 5 | $(4,6)$ | 4 | **preso** | 15 |
+| 6 | $(2,5)$ | 5 | scarto — ciclo $2\text{–}3\text{–}4\text{–}5$ | 15 |
+| 7 | $(6,5)$ | 5 | scarto — ciclo $3\text{–}4\text{–}5\text{–}6$ | 15 |
+| 8 | $(6,3)$ | 6 | scarto — ciclo $3\text{–}4\text{–}6$ | 15 |
+| 9 | $(3,7)$ | 7 | **preso** — unisce $\{1,7\}$ al resto | **22** |
+| 10+ | $(2,6),(1,2),(2,7),(5,7),(1,3),(3,5),(4,7)$ | ≥8 | scarto — tutti cicli (7 vertici, 6 lati già presi) | 22 |
+
+**$T^\ast = \{(2,3), (1,7), (3,4), (4,5), (4,6), (3,7)\}$, peso $\mathbf{22}$.**
+
+**4.2 Ottime multiple? NO.** Enumerando tutti gli alberi del grafo (8008 candidature verificate a forza bruta) ne esiste **uno solo** di peso 22. Il fatto che ci siano tre lati di peso 4 e due di peso 5 **non** basta a creare alternative: i tre pesi-4 sono tutti e tre necessari (ognuno è l'unico modo per attaccare 4, 5, 6 al resto con quel taglio) e i pesi-5 chiudono tutti cicli. Regola da scrivere: *ottime multiple esistono solo se un lato preso può essere sostituito da un lato di pari peso che attraversa lo stesso taglio* — qui non succede.
+
+**4.3 Complessità:** Kruskal $= O(|E| \log |E|)$ (sorting + union-find quasi lineare, $\alpha(|V|)$ per operazione); Prim $= O(|V|^2)$ banale o $O(|E| \log |V|)$ con heap. Con grafo denso conviene Prim nella versione quadratica, con grafo sparso Kruskal.
+
+> [!CAUTION]
+> - Alla riga 9 il totale **salta da 15 a 22** con un lato di peso 7 dopo una serie di salti: non è un errore, i primi 5 lati coprono solo la componente $\{2,3,4,5,6\}$ e l'isola $\{1,7\}$ — i pesi piccoli dentro una componente sono tutti scarti.
+> - "Il minimo globale è unico" va **argomentato** (taglio/enumerazione), non affermato: è il tipo di domanda (4.2) che distingue la soluzione da una risposta a sensazione.
