@@ -7,7 +7,23 @@
 >
 > Confronto teorico: [Ottimizzazione su grafi](../Esonero%20I/Ottimizzazione%20su%20grafi.md) e [Soluzione di problemi di PL](../Esonero%20I/Soluzione%20di%20problemi%20di%20Programmazione%20Lineare.md).
 >
-> Avanzamento: 3/22 foto elaborate (Kruskal 20-33-04, Kruskal 20-33-08, Prim 20-33-11). Le altre 19 in coda.
+> Avanzamento: 3/22 foto elaborate per esteso (Kruskal 20-33-04, Kruskal 20-33-08, Prim 20-33-11) + 6 identificate a bassa risoluzione (sotto). Le altre 13 in coda.
+
+## Identificazioni preliminari a bassa risoluzione (da RICONTROLLARE)
+
+*(thumbnail ~250px — l'API vision nelle ultime sessioni accetta solo payload piccolissimi; identificazione dell'algoritmo, NON trascrizione)*
+
+| foto | contenuto (bassa confidenza) |
+|---|---|
+| 20-33-06 | Dijkstra su digrafo pesato di 5 nodi: tre pannelli "1) 2) 3)" dello stesso grafo con albero che cresce e vettore distanze tra parentesi; annotazione "= source" $[?]$ |
+| 20-33-07 | tabella matriciale (A–F?) + grafo orientato disegnato (nodo destro doppio?) + tabella di trace $[?]$ |
+| 20-33-08B | liste numerate + disegnini di alberi + grafo a ~6 vertici in basso (traccia di algoritmo su grafo non identificato) $[?]$ |
+| 20-33-09 | **Prim con matrice dei pesi** (titolo a mano letto "Minimum Cost Spanning Tree" $[?]$): matrice con intestazioni lettere, testo della regola greedy, grafo con lati dell'albero evidenziati |
+| 20-33-10 | **Dijkstra** (trace): grande tabella iter-per-iter in alto, due tabelle affiancate con frecce di rilassamento al centro, grafo pesato con costo finale in basso |
+| 20-34-11 | **Kruskal**: lista di lati pesati ordinata in alto, prosa della regola del ciclo, grafo non orientato con lati scelti evidenziati |
+
+> [!WARNING]
+> Queste righe sono **solo identificazioni**: nessuno di questi contenuti è verificato cifra per cifra. Le semibande ad alta risoluzione (≤24 KB, 700px) sono pronte in `%LOCALAPPDATA%\hermes\cache\scratch\ro-foto\` per la trascrizione completa quando l'API vision torna stabile (soglia payload crollata da ~25 KB a ~5 KB in serata).
 
 <!-- SEZIONI TRASCITTE: in inserimento dalla trascrizione automatica delle 22 foto -->
 
