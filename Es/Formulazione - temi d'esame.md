@@ -5,6 +5,8 @@
 >
 >Raccolta dei temi d'esame di Ricerca Operativa I (Roma Tre) con i soli **esercizi di formulazione** risolti secondo il formato standard (Variabili → Funzione Obiettivo → Vincoli → Non negatività). Per gli altri esercizi di ogni esame (grafici, PL, dualità, teoria) è indicato l'argomento nell'indice, da svolgere separatamente.
 >L'esercizio di formulazione dell'**Esonero E del 28/11/2025** (cassette dell'orto) è già svolto in [Formulazione.md](./Formulazione.md).
+>
+>Gli scenari sotto sono **adattamenti per studio**, non trascrizioni dei testi ufficiali; i PDF degli esami **non sono inclusi** in questo repository.
 
 ***
 
@@ -55,7 +57,7 @@
 > [!NOTE]
 >### Esame A del 15/07/2022, Esercizio 1
 
-Temi: un gruppo di medici fonda un centro odontoiatrico. Tipologie di cura: ablazione tartaro (AT, 30 min), otturazioni molari/premolari (OMP, 45 min), montaggio protesi (RP, 1 ora), estrazione elementi dentali (EED, 1,5 ore). Ogni medico è assegnato a **una sola cura alla volta**, rispetta i tempi e svolge personalmente ogni cura. Richiesta giornaliera: 100 AT, 40 OMP, 20 EED, 10 RP. Ogni medico lavora al massimo **5 ore al giorno** e può svolgere ogni tipo di cura. A parità di costo orario per medico, formulare come PL il minimo numero complessivo di medici richiesto giornalmente.
+Scenario adattato per studio: un gruppo di medici fonda un centro odontoiatrico. Tipologie di cura: ablazione tartaro (AT, 30 min), otturazioni molari/premolari (OMP, 45 min), montaggio protesi (RP, 1 ora), estrazione elementi dentali (EED, 1,5 ore). Ogni medico è assegnato a **una sola cura alla volta**, rispetta i tempi e svolge personalmente ogni cura. Richiesta giornaliera: 100 AT, 40 OMP, 20 EED, 10 RP. Ogni medico lavora al massimo **5 ore al giorno** e può svolgere ogni tipo di cura. A parità di costo orario per medico, formulare come PL il minimo numero complessivo di medici richiesto giornalmente.
 
 **Tipologia:** Allocazione di risorse (copertura a capacità per risorsa).
 
@@ -89,7 +91,7 @@ $$
 > [!NOTE]
 >### Esame A del 10/07/2024, Esercizio 1
 
-Temi: l'ASL deve consegnare 22 letti ortopedici all'ospedale A e 19 all'ospedale B, non ne ha propri. Tre fornitori: fornitore 1 consegna 3 letti/giorno ad A **oppure** 2 a B; fornitore 2: 4 ad A oppure 3 a B; fornitore 3: 3 ad A oppure 4 a B. L'ospedale A esige tutti i letti entro 3 giorni lavorativi. Formulare la PL per la consegna dei letti ai due ospedali nel modo più rapido possibile.
+Scenario adattato per studio: l'ASL deve consegnare 22 letti ortopedici all'ospedale A e 19 all'ospedale B, non ne ha propri. Tre fornitori: fornitore 1 consegna 3 letti/giorno ad A **oppure** 2 a B; fornitore 2: 4 ad A oppure 3 a B; fornitore 3: 3 ad A oppure 4 a B. L'ospedale A esige tutti i letti entro 3 giorni lavorativi. Formulare la PL per la consegna dei letti ai due ospedali nel modo più rapido possibile.
 
 **Tipologia:** Allocazione di risorse su un orizzonte temporale (makespan).
 
@@ -123,7 +125,7 @@ $$
 > [!NOTE]
 >### Esame A dell'11/09/2023, Esercizio 1
 
-Temi: l'azienda produce 4 integratori (A, B, C, D) con profitti per grammo venduto: A 0,50 €, B 0,75 €, C 0,66 €, D 0,85 €. Quattro processi: il 1produce 3 g di A con 1,5 g di vitamine V, 1,5 g di minerali M, 2 g di fibre F; il 2 produce 5 g di B con 1 g di V, 1,25 g di M, 1,5 g di F (altre sostanze illimitate); il 3 produce 2 g di C con 1 g di V, 1,8 g di F; il 4 produce 1 g di D con 0,7 g di V, 1,7 g di M. Disponibilità: 8 kg di V, 7 kg di M, 5 kg di F. Il controllo qualità analizza 1 g di integratore per 1 kg prodotto e si richiedono almeno 9 g analizzati. Modello PL per massimizzare il profitto.
+Scenario adattato per studio: l'azienda produce 4 integratori (A, B, C, D) con profitti per grammo venduto: A 0,50 €, B 0,75 €, C 0,66 €, D 0,85 €. Quattro processi: il 1produce 3 g di A con 1,5 g di vitamine V, 1,5 g di minerali M, 2 g di fibre F; il 2 produce 5 g di B con 1 g di V, 1,25 g di M, 1,5 g di F (altre sostanze illimitate); il 3 produce 2 g di C con 1 g di V, 1,8 g di F; il 4 produce 1 g di D con 0,7 g di V, 1,7 g di M. Disponibilità: 8 kg di V, 7 kg di M, 5 kg di F. Il controllo qualità analizza 1 g di integratore per 1 kg prodotto e si richiedono almeno 9 g analizzati. Modello PL per massimizzare il profitto.
 
 **Tipologia:** Miscelazione basata su processi (attività): le variabili contano quante volte si esegue ogni processo.
 
@@ -155,7 +157,7 @@ $$
 > [!NOTE]
 >### Esame B del 15/07/2022, Esercizio 1
 
-Temi: si possono investire 30000 € e coltivare 4 ettari con: uva rossa standard (costo 9500 €/ha; 45 hl al primo anno, 65 hl/giorno gli anni successivi; vende 0,75 €/L), uva rossa trattata (11000 €/ha; 20 hl poi 30 hl; 2,25 €/L), uva bianca (9000 €/ha; 60 hl poi 90 hl; 0,65 €/L). Strategia: il capitale si investe al primo anno; all'inizio del secondo si reinvestono i guadagni del primo; alla fine del secondo si smette di investire. Formulare la PL per massimizzare il guadagno alla fine del terzo anno.
+Scenario adattato per studio: si possono investire 30000 € e coltivare 4 ettari con: uva rossa standard (costo 9500 €/ha; 45 hl al primo anno, 65 hl/giorno gli anni successivi; vende 0,75 €/L), uva rossa trattata (11000 €/ha; 20 hl poi 30 hl; 2,25 €/L), uva bianca (9000 €/ha; 60 hl poi 90 hl; 0,65 €/L). Strategia: il capitale si investe al primo anno; all'inizio del secondo si reinvestono i guadagni del primo; alla fine del secondo si smette di investire. Formulare la PL per massimizzare il guadagno alla fine del terzo anno.
 
 **Tipologia:** Pianificazione multi-periodo (attività su orizzonte temporale).
 
@@ -188,7 +190,7 @@ $$
 > [!NOTE]
 >### Esame B del 10/07/2024, Esercizio 1
 
-Temi: la ditta di autonoleggio con conducente deve turnizzare gli autisti per tre resort (A, B, C). Corse: 1 porto→A (30 min), 2 porto→B (60 min), 3 porto→C (90 min), 4 aeroporto→C (75 min). Ogni veicolo ha un conducente fisso, ogni conducente copre un solo cliente per tutta la corsa; tutti possono fare tutto; turni da 3 ore. Domanda media giornaliera: 20 corse 1, 15 corse 2, 12 corse 3, 23 corse 4. Formulazione PL che minimizza il numero di turni.
+Scenario adattato per studio: la ditta di autonoleggio con conducente deve turnizzare gli autisti per tre resort (A, B, C). Corse: 1 porto→A (30 min), 2 porto→B (60 min), 3 porto→C (90 min), 4 aeroporto→C (75 min). Ogni veicolo ha un conducente fisso, ogni conducente copre un solo cliente per tutta la corsa; tutti possono fare tutto; turni da 3 ore. Domanda media giornaliera: 20 corse 1, 15 corse 2, 12 corse 3, 23 corse 4. Formulazione PL che minimizza il numero di turni.
 
 **Tipologia:** Pianificazione di attività / turnazioni (copertura).
 
@@ -222,7 +224,7 @@ $$
 > [!NOTE]
 >### Esame B del 23/02/2026 (2° appello), Esercizio 1
 
-Temi: l'aeroporto produce conglomerati bituminosi per tre aree (Pista principale, Taxiway, Piazzale aeromobili) combinando quattro componenti presso l'impianto interno.
+Scenario adattato per studio: l'aeroporto produce conglomerati bituminosi per tre aree (Pista principale, Taxiway, Piazzale aeromobili) combinando quattro componenti presso l'impianto interno.
 
 | Componente | Costo (€/ton) | Resistenza | Flessibilità | Disponibilità (ton) |
 |---|---|---|---|---|
@@ -267,7 +269,7 @@ $$
 > [!NOTE]
 >### Esame B del 20/07/2026, Esercizio 1
 
-Temi: l'ENAC eroga corsi di aggiornamento obbligatorio per il personale di assistenza a terra in 4 aeroporti (OLB, TRN, NAP, FLR) con istruttori di 3 centri di formazione accreditati (Roma, Milano, Catania). Ore docenza disponibili: Roma 75, Milano 60, Catania 45. Fabbisogno aeroporti: OLB 35, TRN 42, NAP 48, FLR 40. Il costo orario (viaggio + trasferta + pernottamento + organizzazione) dipende dal centro di provenienza:
+Scenario adattato per studio: l'ENAC eroga corsi di aggiornamento obbligatorio per il personale di assistenza a terra in 4 aeroporti (OLB, TRN, NAP, FLR) con istruttori di 3 centri di formazione accreditati (Roma, Milano, Catania). Ore docenza disponibili: Roma 75, Milano 60, Catania 45. Fabbisogno aeroporti: OLB 35, TRN 42, NAP 48, FLR 40. Il costo orario (viaggio + trasferta + pernottamento + organizzazione) dipende dal centro di provenienza:
 
 | Centro | OLB | TRN | NAP | FLR |
 |---|---|---|---|---|
@@ -305,7 +307,7 @@ $$
 > [!NOTE]
 >### Esonero A del 30/06/2022, Esercizio 1
 
-Temi: ogni giorno una tostatrice produce una quantità fissa di caffè con una tostatura: A: 240 kg chiara, o 190 media, o 120 scura; B: 600, o 450, o 300; C: 1000, o 750, o 600. Mercato: almeno 100 quintali chiari, 80 medi, 60 scuri. Costi orari: A 50 €, B 90 €, C 180 €. Modello PL per la produzione giornaliera (2 turni da 9 ore) di costo minimo.
+Scenario adattato per studio: ogni giorno una tostatrice produce una quantità fissa di caffè con una tostatura: A: 240 kg chiara, o 190 media, o 120 scura; B: 600, o 450, o 300; C: 1000, o 750, o 600. Mercato: almeno 100 quintali chiari, 80 medi, 60 scuri. Costi orari: A 50 €, B 90 €, C 180 €. Modello PL per la produzione giornaliera (2 turni da 9 ore) di costo minimo.
 
 **Tipologia:** Allocazione di risorse (macchine su prodotti).
 
@@ -337,7 +339,7 @@ $$
 > [!NOTE]
 >### Esonero A dell'11/04/2025, Esercizio 2
 
-Temi: un'azienda farmaceutica distribuisce settimanalmente un farmaco refrigerato a 4 reti di farmacie: fabbisogni R1 = 90, R2 = 100, R3 = 80, R4 = 120 unità. Stabilimenti: S1 = 110, S2 = 140, S3 = 160 unità/settimana. Costi unitari di distribuzione in tabella; "—" = rotta proibita: S1→R3 e S2→R2.
+Scenario adattato per studio: un'azienda farmaceutica distribuisce settimanalmente un farmaco refrigerato a 4 reti di farmacie: fabbisogni R1 = 90, R2 = 100, R3 = 80, R4 = 120 unità. Stabilimenti: S1 = 110, S2 = 140, S3 = 160 unità/settimana. Costi unitari di distribuzione in tabella; "—" = rotta proibita: S1→R3 e S2→R2.
 
 | | R1 | R2 | R3 | R4 |
 |---|---|---|---|---|
@@ -384,7 +386,7 @@ Modalità B: stabilimento → PLN → rete, costi stabilimento→PLN: $S1 = 15$,
 > [!NOTE]
 >### Esonero B del 30/06/2022, Esercizio 1
 
-Temi: una ditta vende arance da tre province siciliane con prezzi di vendita e disponibilità: Catania 0,41 €/kg (60 t), Enna 0,36 €/kg (40 t), Siracusa 0,31 €/kg (50 t). L'acquirente paga il trasporto verso le città di destinazione: Genova 0,13 €/kg via mare; Roma 0,12 via treno merci; Napoli 0,10 via treno; Milano = costo via mare fino a Genova + 0,03 €/kg via terra. Richieste delle associazioni: Roma 70 t, Milano 50 t, Napoli 35 t, Genova 20 t. Formulare la pianificazione degli approvvigionamenti a costo minimo.
+Scenario adattato per studio: una ditta vende arance da tre province siciliane con prezzi di vendita e disponibilità: Catania 0,41 €/kg (60 t), Enna 0,36 €/kg (40 t), Siracusa 0,31 €/kg (50 t). L'acquirente paga il trasporto verso le città di destinazione: Genova 0,13 €/kg via mare; Roma 0,12 via treno merci; Napoli 0,10 via treno; Milano = costo via mare fino a Genova + 0,03 €/kg via terra. Richieste delle associazioni: Roma 70 t, Milano 50 t, Napoli 35 t, Genova 20 t. Formulare la pianificazione degli approvvigionamenti a costo minimo.
 
 **Tipologia:** Problema del trasporto (sbilanciato: offerta < domanda).
 
