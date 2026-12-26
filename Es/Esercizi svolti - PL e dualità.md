@@ -3,7 +3,7 @@
 > [!NOTE]
 > Scopo di questo file
 >
-> I tipi di esercizio d'esame non ancora coperti negli `Es/` (formulazione e algoritmi su grafi hanno già i loro file): **risolvere un PL in piccolo** (Fourier-Motzkin e metodo grafico), **costruire il duale verificando l'ottimalità**, il **simplesso a due fasi** per esteso (tema 23/02/2026), il riconoscimento dell'**illimitazione** con direzione di crescita, la **verifica di candidati ottima** (certificato duale) e la **sensibilità di b** col simplesso rivisto. Tutti i valori numerici di questi esempi sono stati verificati con calcolo esatto in frazioni. Richiamo teorico: [Soluzione di problemi di PL](../Esonero%20I/Soluzione%20di%20problemi%20di%20Programmazione%20Lineare.md) e [Teoria della dualità](../Esonero%20I/Teoria%20della%20dualit%C3%A0.md).
+> I tipi di esercizio d'esame non ancora coperti negli `Es/` (formulazione e algoritmi su grafi hanno già i loro file): **risolvere un PL in piccolo** (Fourier-Motzkin e metodo grafico), **costruire il duale verificando l'ottimalità**, il **simplesso a due fasi** per esteso (tema 23/02/2026), il riconoscimento dell'**illimitazione** con direzione di crescita, la **verifica di candidati ottima** (certificato duale) e la **sensibilità di b** col simplesso rivisto. Tutti i valori numerici di questi esempi sono stati verificati con calcolo esatto in frazioni. Richiamo teorico: [Soluzione di problemi di PL](../Esonero%20I/Soluzione%20di%20problemi%20di%20Programmazione%20Lineare.md) e [Teoria della dualità](../Esonero%20II/Teoria%20della%20dualit%C3%A0.md).
 
 ## 1. Fourier-Motzkin — proiettare via una variabile
 

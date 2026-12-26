@@ -7,7 +7,9 @@
 
 > [!TIP]
 ><details>
-><summary><h4> <a href="Esonero%20I">Argomenti</a> </h4></summary>
+><summary><h4>Argomenti (Esonero I e II)</h4></summary>
+>
+> **Esonero I**
 >
 >1. [Introduzione alla Ricerca Operativa](Esonero%20I/Introduzione%20alla%20Ricerca%20Operativa.md)
 >    - Formulazioni, il metodo delle 5 fasi
@@ -31,7 +33,9 @@
 >    - Interpretazione geometrica del simplesso
 >    - [Esercizi svolti: Fourier-Motzkin e metodo grafico](<./Es/Esercizi svolti - PL e dualità.md>)  
 >
->1. [Ottimizzazione su grafi](Esonero%20I/Ottimizzazione%20su%20grafi.md)
+> **Esonero II**
+>
+>1. [Ottimizzazione su grafi](Esonero%20II/Ottimizzazione%20su%20grafi.md)
 >    - Elementi di teoria dei grafi (definizioni, rappresentazioni)
 >    - Cammino minimo (Dijkstra, Floyd-Warshall)
 >    - Minimo albero ricoprente (Prim, Kruskal)
@@ -39,7 +43,7 @@
 >    - [Es](./Es/Algoritmi%20su%20grafi.md)  
 >
 >
-> 1. [Teoria della dualità](Esonero%20I/Teoria%20della%20dualità.md)
+> 1. [Teoria della dualità](Esonero%20II/Teoria%20della%20dualità.md)
 >    - Costruzione del problema duale
 >    - Teorema fondamentale della PL
 >    - Condizioni di complementarità

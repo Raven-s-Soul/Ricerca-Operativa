@@ -1,7 +1,7 @@
 # Algoritmi su grafi — esempi svolti
 
 > [!NOTE]
-> Sei esempi svolti per esteso (cammino minimo, flusso massimo, **taglio minimo**, **Floyd-Warshall**, **Prim-Dijkstra con ottime multiple**, **flusso da un flusso iniziale + sensibilità di capacità**) con la **presentazione che il prof chiede all'esame**: tabelle iter per iter. La teoria è in [Ottimizzazione su grafi](../Esonero%20I/Ottimizzazione%20su%20grafi.md). Per l'albero ricoprente, l'esempio iter-per-iter (Kruskal con vettore COMP) è già nella nota teorica.
+> Sei esempi svolti per esteso (cammino minimo, flusso massimo, **taglio minimo**, **Floyd-Warshall**, **Prim-Dijkstra con ottime multiple**, **flusso da un flusso iniziale + sensibilità di capacità**) con la **presentazione che il prof chiede all'esame**: tabelle iter per iter. La teoria è in [Ottimizzazione su grafi](../Esonero%20II/Ottimizzazione%20su%20grafi.md). Per l'albero ricoprente, l'esempio iter-per-iter (Kruskal con vettore COMP) è già nella nota teorica.
 
 ***
 

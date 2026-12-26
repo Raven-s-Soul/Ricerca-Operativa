@@ -5,7 +5,7 @@
 >
 > Trascrizione fedele dei quaderni manoscritti (foto del 11/07/2026, cartella `RO/Self/Foto`): tracce eseguite a mano di un algoritmo per lezione, nello stile richiesto all'esame (tabelle iter-per-iter). Le tabelle riportano le intestazioni **esatte** usate a mano (`PME` = predecessore, `COMP`/`CAMP` = vettore componenti, ecc.). Trascritte senza correzioni: eventuali refusi dell'originale sono marcati `[?]`.
 >
-> Confronto teorico: [Ottimizzazione su grafi](../Esonero%20I/Ottimizzazione%20su%20grafi.md) e [Soluzione di problemi di PL](../Esonero%20I/Soluzione%20di%20problemi%20di%20Programmazione%20Lineare.md).
+> Confronto teorico: [Ottimizzazione su grafi](../Esonero%20II/Ottimizzazione%20su%20grafi.md) e [Soluzione di problemi di PL](../Esonero%20I/Soluzione%20di%20problemi%20di%20Programmazione%20Lineare.md).
 >
 > Avanzamento: 3/22 foto elaborate per esteso (Kruskal 20-33-04, Kruskal 20-33-08, Prim 20-33-11) + 18 identificate a bassa risoluzione (sotto; 20-34-15 ha letture in conflitto) + 1 non identificata (20-33-11B: 504 API vision su 4 tentativi). Coda: 0 — tutte le foto hanno ora una riga.
 
@@ -42,7 +42,7 @@
 
 ## Kruskal — esempio con vettore COMP (photo 20-33-04)
 
-Stesso esempio già risolto iter-per-iter in [Ottimizzazione su grafi → sezione Kruskal](../Esonero%20I/Ottimizzazione%20su%20grafi.md) (stesso grafo: pesi 52/45/2/14/22/6/31, peso ottimo 89). L'appunto a mano non aggiunge nulla oltre alla conferma visiva della regola a penna rossa: *un lato si prende solo se unisce due componenti (non crea ciclo)* — già nei callout.
+Stesso esempio già risolto iter-per-iter in [Ottimizzazione su grafi → sezione Kruskal](../Esonero%20II/Ottimizzazione%20su%20grafi.md) (stesso grafo: pesi 52/45/2/14/22/6/31, peso ottimo 89). L'appunto a mano non aggiunge nulla oltre alla conferma visiva della regola a penna rossa: *un lato si prende solo se unisce due componenti (non crea ciclo)* — già nei callout.
 
 ## Kruskal iterativo con lista di archi — "lezione 07" (photo 20-33-08)
 
